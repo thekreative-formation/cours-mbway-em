@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Seance 4 — Etude quantitative — design &amp; analyse</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#27864C;--navy:#0D1B2A;--teal:#1B7F79;--sand:#F5F0E8;--sandDk:#E8E0CF;--amber:#C9783A;--text:#1A2535;--muted:#8A9AA8;--white:#FFFFFF;--offW:#F7F4EE}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sora',sans-serif;background:var(--offW);color:var(--text);line-height:1.6}
+nav{position:sticky;top:0;z-index:100;background:var(--navy);padding:0 1.5rem;display:flex;align-items:center;gap:0;height:50px;box-shadow:0 2px 12px rgba(0,0,0,0.2)}
+.logo{font-size:0.78rem;color:rgba(255,255,255,0.4);margin-right:1.2rem;white-space:nowrap;flex-shrink:0}
+.nav-links{display:flex;gap:0;flex:1;overflow-x:auto}
+.nav-links a{color:rgba(255,255,255,0.45);font-size:0.7rem;font-weight:600;padding:0 0.85rem;height:50px;display:flex;align-items:center;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s;text-decoration:none}
+.nav-links a:hover,.nav-links a.active{color:#fff;border-bottom-color:var(--acc)}
+.prog{position:absolute;bottom:0;left:0;height:2px;background:var(--acc);transition:width .3s;width:0%}
+.hero{background:var(--navy);padding:4rem 1.5rem 3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.04) 0%,transparent 70%)}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);border-radius:100px;padding:4px 14px;font-size:11px;font-weight:600;letter-spacing:.07em;margin-bottom:1.3rem}
+.hero h1{font-size:clamp(1.7rem,4vw,2.8rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:.7rem;max-width:600px}
+.hero h1 em{color:#27864C;font-style:normal}
+.hero p{color:rgba(255,255,255,0.45);max-width:500px;font-size:.92rem;font-weight:300;line-height:1.7;margin-bottom:1.8rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem}
+.mpill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:4px 12px;font-size:10px;color:rgba(255,255,255,0.55)}
+.mpill strong{color:rgba(255,255,255,0.8)}
+.container{max-width:840px;margin:0 auto;padding:0 1.5rem}
+section{padding:3.2rem 0 1.2rem}
+.sh{display:flex;align-items:flex-start;gap:1.1rem;margin-bottom:2rem}
+.sn{flex-shrink:0;width:40px;height:40px;background:var(--acc);color:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.st h2{font-size:1.4rem;font-weight:800;color:var(--navy);line-height:1.2}
+.st p{font-size:.82rem;color:var(--muted);margin-top:.15rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin:1.4rem 0}
+.card{background:#fff;border:1px solid var(--sandDk);border-radius:10px;padding:1.3rem;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.card .bar{width:28px;height:3px;border-radius:2px;background:var(--acc);margin-bottom:.9rem}
+.card .bar.am{background:var(--amber)}
+.card h3{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:.4rem}
+.card p{font-size:.83rem;color:var(--muted);line-height:1.6}
+.def{background:var(--navy);color:#fff;border-radius:10px;padding:1.6rem 1.8rem;margin:1.6rem 0;border-left:4px solid var(--acc)}
+.def .dl{font-size:.68rem;font-weight:700;letter-spacing:.1em;color:#27864C;text-transform:uppercase;margin-bottom:.6rem}
+.def p{font-size:.95rem;line-height:1.8}
+.def strong{color:#27864C}
+.tip{border-radius:8px;padding:1rem 1.3rem;margin:1.2rem 0;border-left:4px solid var(--acc);background:rgba(39,134,76,.08)}
+.tip.am{border-left-color:var(--amber);background:rgba(201,120,58,.07)}
+.tip .tl{font-size:.7rem;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem}
+.tip.am .tl{color:var(--amber)}
+.tip p{font-size:.86rem;color:var(--text)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+.cmp-col{border-radius:10px;overflow:hidden}
+.cmp-h{padding:.8rem 1rem;font-weight:700;font-size:.9rem}
+.cmp-col.acc .cmp-h{background:var(--acc);color:#fff}
+.cmp-col.am .cmp-h{background:var(--amber);color:#fff}
+.cmp-col ul{background:#fff;border:1px solid var(--sandDk);border-top:none;padding:.85rem 1rem .85rem 1.8rem}
+.cmp-col ul li{font-size:.84rem;margin-bottom:.42rem}
+.steps{display:flex;flex-direction:column;margin:1.4rem 0}
+.step{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:#fff;border:1px solid var(--sandDk);cursor:pointer;transition:background .12s}
+.step:first-child{border-radius:10px 10px 0 0}
+.step:last-child{border-radius:0 0 10px 10px}
+.step+.step{border-top:none}
+.step:hover,.step.open{background:rgba(39,134,76,.06)}
+.snum{flex-shrink:0;width:30px;height:30px;border-radius:5px;background:var(--acc);color:#fff;font-weight:800;font-size:.88rem;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.sc{flex:1}
+.sc h3{font-size:.97rem;font-weight:700;color:var(--navy);margin-bottom:.15rem}
+.sc .ss{font-size:.8rem;color:var(--muted)}
+.sd{display:none;margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--sandDk)}
+.step.open .sd{display:block}
+.sd p{font-size:.86rem;margin-bottom:.45rem}
+.sd ul{padding-left:1.1rem}
+.sd ul li{font-size:.84rem;margin-bottom:.28rem}
+.stog{color:var(--acc);font-size:1.1rem;transition:transform .18s;line-height:1;flex-shrink:0;margin-top:4px}
+.step.open .stog{transform:rotate(45deg)}
+.case{background:#fff;border-radius:12px;border:1px solid var(--sandDk);overflow:hidden;margin:1.6rem 0}
+.case-h{background:var(--navy);padding:1.2rem 1.6rem}
+.case-h .cl{font-size:.68rem;font-weight:700;color:#27864C;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.35rem}
+.case-h h2{font-size:1.2rem;font-weight:800;color:#fff}
+.case-b{padding:1.6rem}
+.tl2{display:flex;flex-direction:column;position:relative}
+.tl2::before{content:'';position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:rgba(39,134,76,.2)}
+.tli{display:flex;gap:1.2rem;padding:.65rem 0}
+.tld{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:.72rem;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.tli h4{font-weight:700;color:var(--navy);font-size:.9rem}
+.tli p{font-size:.81rem;color:var(--muted);margin-top:.15rem;line-height:1.5}
+.case-res{margin:1.2rem 0 0;background:rgba(39,134,76,.08);border-radius:8px;padding:.85rem 1.2rem;font-size:.86rem;color:var(--acc);font-weight:600}
+.atelier{background:var(--navy);border-radius:12px;padding:2rem;margin:1.6rem 0}
+.at-badge{display:inline-block;background:var(--amber);color:var(--navy);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 11px;border-radius:2px;margin-bottom:.8rem}
+.atelier h2{font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:.35rem}
+.atelier>p{font-size:.85rem;color:rgba(255,255,255,.45);margin-bottom:1.6rem}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.85rem}
+.qcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:1rem;border-left:3px solid var(--amber)}
+.qcard .qn{font-size:.68rem;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem}
+.qcard h4{color:#fff;font-size:.88rem;font-weight:700;margin-bottom:.25rem}
+.qcard p{font-size:.76rem;color:rgba(255,255,255,.4);line-height:1.5}
+.recap-list{list-style:none;background:#fff;border-radius:10px;border:1px solid var(--sandDk);overflow:hidden;margin-bottom:2rem}
+.recap-list li{display:flex;align-items:flex-start;gap:.85rem;padding:.85rem 1rem;border-bottom:1px solid var(--sandDk);font-size:.88rem}
+.recap-list li:last-child{border-bottom:none}
+.rdot{flex-shrink:0;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-top:5px}
+.sandy{background:var(--sand);margin:0 -1.5rem;padding:3.2rem 1.5rem 1.2rem}
+@media(max-width:560px){.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="logo">S4</span>
+  <div class="nav-links" id="nl"><a href="#design">Design quanti</a><a href="#questionnaire">Questionnaire</a><a href="#echantillon">Echantillonnage</a><a href="#stats">Statistiques</a><a href="#cas">Cas Doctolib</a><a href="#recap">Recap</a></div>
+  <div class="prog" id="pg"></div>
+</nav>
+<div class="hero">
+  <div class="container">
+    <div class="hero-badge">Seance 4 &middot; Master &middot; 3h30</div>
+    <h1>Etude quantitative — design &amp; analyse</h1>
+    <p>Concevoir un questionnaire rigoureux, echantillonner correctement et analyser les donnees.</p>
+    <div class="meta"><div class="mpill"><strong>Design quanti</strong></div><div class="mpill"><strong>Questionnaire</strong></div><div class="mpill"><strong>Echantillonnage</strong></div><div class="mpill"><strong>Statistiques</strong></div><div class="mpill"><strong>Cas Doctolib</strong></div><div class="mpill">Cas pratique</div><div class="mpill">Atelier</div></div>
+  </div>
+</div>
+<div class="container">
+<section id="design">
+<div class="sh"><div class="sn">01</div><div class="st"><h2>Design de l'etude quantitative</h2><p>Descriptive, explicative, causale</p></div></div>
+<div class="cards">
+<div class="card"><div class="bar"></div><h3>Descriptive</h3><p>Mesurer l'etat actuel. Taille de marche, profil des consommateurs, notoriete d'une marque. Repond a 'combien' et 'qui'.</p></div>
+<div class="card"><div class="bar"></div><h3>Explicative</h3><p>Identifier les relations entre variables. Quels facteurs influencent la satisfaction ? Repond a 'pourquoi' avec des donnees chiffrees.</p></div>
+<div class="card"><div class="bar am"></div><h3>Causale (experimentale)</h3><p>Tester des hypotheses de cause a effet. A/B tests, experiences controlees. Repond a 'qu'est-ce qui provoque quoi'.</p></div>
+</div>
+<div class="tip"><div class="tl">Regle fondamentale</div><p>La methode decoule de la question de recherche — jamais l'inverse. Choisir le quanti parce qu'on est plus a l'aise avec les chiffres est une erreur methodologique.</p></div>
+</section>
+<section id="questionnaire"><div class="sandy"><div class="container">
+<div class="sh"><div class="sn">02</div><div class="st"><h2>Construire un questionnaire rigoureux</h2><p>Formulation, echelles, ordre, pre-test</p></div></div>
+<div class="steps">
+<div class="step" onclick="toggleStep(this)"><div class="snum">1</div><div class="sc"><h3>Formulation des questions</h3><div class="ss">Une seule idee, vocabulaire adapte, pas de double negation</div><div class="sd"><p>Regles absolues : une seule idee par question, pas de double negation, vocabulaire adapte au repondant. Exemples de questions mal formulees :</p><ul><li>Mauvais : "Pensez-vous que les entreprises ne devraient pas ignorer les attentes de leurs clients ?" (double negation)</li><li>Mauvais : "Evaluez la qualite et la rapidite du service" (deux idees)</li></ul></div></div><span class="stog">+</span></div>
+<div class="step" onclick="toggleStep(this)"><div class="snum">2</div><div class="sc"><h3>Echelles de mesure</h3><div class="ss">Likert 5 ou 7 points, poles coherents</div><div class="sd"><p>L'echelle de Likert mesure les attitudes sur un continuum. 5 points pour les etudes grand public, 7 pour les etudes academiques. Toujours le meme pole positif a droite. Inclure 'Ne sait pas' si pertinent.</p></div></div><span class="stog">+</span></div>
+<div class="step" onclick="toggleStep(this)"><div class="snum">3</div><div class="sc"><h3>Ordre des questions</h3><div class="ss">Du general au particulier, sociodemo en fin</div><div class="sd"><p>Commencer par des questions generales et non-menacantes. Questions sensibles au milieu. Questions sociodemographiques en fin de questionnaire.</p></div></div><span class="stog">+</span></div>
+<div class="step" onclick="toggleStep(this)"><div class="snum">4</div><div class="sc"><h3>Pre-test obligatoire</h3><div class="ss">5-10 profils, mesurer le temps, identifier incomprehensions</div><div class="sd"><p>Tester sur 5-10 personnes aux profils similaires a la cible. Leur demander de 'penser a voix haute'. Mesurer le temps de completion. Identifier les questions incomprises ou ambigues.</p></div></div><span class="stog">+</span></div>
+</div>
+</div></div></section>
+<section id="echantillon">
+<div class="sh"><div class="sn">03</div><div class="st"><h2>Echantillonnage</h2><p>Probabiliste vs non-probabiliste, taille, marges d'erreur</p></div></div>
+<div class="cmp"><div class="cmp-col acc"><div class="cmp-h">Probabiliste (aleatoire)</div><ul><li>Chaque individu a une chance connue d'etre selectionne</li><li>Permet la generalisation statistique</li><li>Plus couteux et complexe</li><li>Aleatoire simple, stratifie, par grappes</li></ul></div><div class="cmp-col am"><div class="cmp-h">Non-probabiliste</div><ul><li>Selection selon des criteres definis</li><li>Plus rapide et moins couteux</li><li>Generalisation limitee mais acceptable en pratique</li><li>Quotas, boule de neige, convenance</li></ul></div></div>
+<div class="def"><div class="dl">Marge d'erreur</div><p>Pour n=<strong>100</strong> : marge ~10% · n=<strong>400</strong> : ~5% · n=<strong>1000</strong> : ~3%. Doubler la precision coute 4x plus cher — chercher la bonne taille selon le niveau d'incertitude acceptable.</p></div>
+</section>
+<section id="stats"><div class="sandy"><div class="container">
+<div class="sh"><div class="sn">04-05</div><div class="st"><h2>Statistiques descriptives et inferentielles</h2><p>Decrire, expliquer, tester</p></div></div>
+<div class="cmp"><div class="cmp-col acc"><div class="cmp-h">Descriptives</div><ul><li>Moyenne, mediane, mode — tendance centrale</li><li>Ecart-type, variance — dispersion</li><li>Frequences et pourcentages — distribution</li><li>Tableaux croises — relations descriptives</li><li>Histogrammes, box plots — visualisation</li></ul></div><div class="cmp-col am"><div class="cmp-h">Inferentielles</div><ul><li>Test chi-deux — independance entre categorielles</li><li>Test t de Student — comparaison de 2 moyennes</li><li>ANOVA — comparaison de 3+ moyennes</li><li>Correlation de Pearson — relation lineaire</li><li>Regression lineaire — prediction et causalite</li></ul></div></div>
+<div class="tip am"><div class="tl">p-value et significativite</div><p>Une p-value &lt; 0.05 signifie que le resultat observe a moins de 5% de chances d'etre du au hasard. Ce n'est pas la meme chose que dire que l'effet est 'important' — un effet peut etre statistiquement significatif mais pratiquement negligeable.</p></div>
+</div></div></section>
+<section id="cas">
+<div class="sh"><div class="sn">06</div><div class="st"><h2>Cas — Doctolib &amp; NPS produit</h2><p>Comment la data quantitative accelere l'iteration</p></div></div>
+<div class="case">
+<div class="case-h"><div class="cl">Etude de cas · Etude quantitative</div><h2>Doctolib : du NPS a la roadmap produit</h2></div>
+<div class="case-b"><div class="tl2">
+<div class="tli"><div class="tld">D</div><div><h4>Le dispositif</h4><p>NPS apres chaque RDV · Sondage satisfaction 5 questions (Likert) · 200 000+ reponses/mois · Cohortes longitudinales</p></div></div>
+<div class="tli"><div class="tld">A</div><div><h4>L'analyse</h4><p>NPS segmente par specialite medicale · Correlation delai/satisfaction · Test A/B sur le flow de confirmation · Regression sur les drivers de satisfaction</p></div></div>
+<div class="tli"><div class="tld">D</div><div><h4>Les decisions</h4><p>Priorisation roadmap par impact NPS · Suppression des etapes friction · Refonte du systeme de rappel SMS (p &lt; 0.001)</p></div></div>
+<div class="tli"><div class="tld" style="background:var(--amber)">R</div><div><h4>Resultats</h4><p>NPS global +22 pts en 24 mois · Taux de no-show -34% · Temps de prise de RDV -41%</p></div></div>
+</div>
+<div class="case-res">Lecon : Doctolib ne mesure pas la satisfaction pour la mesurer — chaque point de NPS est mappe sur une fonctionnalite precise. La data quantitative devient un outil d'arbitrage de priorites.</div>
+</div></div>
+</section>
+<section id="recap">
+  <div class="sh"><div class="sn" style="background:var(--navy)">ok</div><div class="st"><h2>Ce qu'on retient</h2><p>Les points essentiels de la seance</p></div></div>
+  <ul class="recap-list"><li><div class="rdot"></div><span>Le questionnaire est un instrument de mesure — sa qualite determine directement la qualite des donnees.</span></li><li><div class="rdot"></div><span>Toujours pre-tester son questionnaire — ce qui semble clair pour le concepteur ne l'est pas forcement pour le repondant.</span></li><li><div class="rdot"></div><span>Mieux vaut un petit echantillon representatif qu'un grand echantillon biaise — la representativite prime sur la taille.</span></li><li><div class="rdot"></div><span>Les stats descriptives resument ; les inferentielles testent — les deux sont necessaires dans toute etude quantitative complete.</span></li><li><div class="rdot"></div><span>Doctolib traite le NPS comme une metrique produit : chaque point est mappe sur une fonctionnalite specifique — la data oriente la roadmap.</span></li></ul>
+</section>
+</div>
+<script>
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('pg').style.width=(window.scrollY/(h||1)*100)+'%';
+  var secs=document.querySelectorAll('section[id]'),links=document.querySelectorAll('#nl a'),cur='';
+  secs.forEach(function(s){if(window.scrollY>=s.offsetTop-80)cur=s.id});
+  links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+});
+function toggleStep(el){var w=el.classList.contains('open');document.querySelectorAll('.step').forEach(function(s){s.classList.remove('open')});if(!w)el.classList.add('open');}
+</script>
+</body></html>

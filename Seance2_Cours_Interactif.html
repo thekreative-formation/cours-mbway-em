@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Seance 2 — Sources secondaires &amp; veille strategique</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#5B4FCF;--navy:#0D1B2A;--teal:#1B7F79;--sand:#F5F0E8;--sandDk:#E8E0CF;--amber:#C9783A;--text:#1A2535;--muted:#8A9AA8;--white:#FFFFFF;--offW:#F7F4EE}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sora',sans-serif;background:var(--offW);color:var(--text);line-height:1.6}
+nav{position:sticky;top:0;z-index:100;background:var(--navy);padding:0 1.5rem;display:flex;align-items:center;gap:0;height:50px;box-shadow:0 2px 12px rgba(0,0,0,0.2)}
+.logo{font-size:0.78rem;color:rgba(255,255,255,0.4);margin-right:1.2rem;white-space:nowrap;flex-shrink:0}
+.nav-links{display:flex;gap:0;flex:1;overflow-x:auto}
+.nav-links a{color:rgba(255,255,255,0.45);font-size:0.7rem;font-weight:600;padding:0 0.85rem;height:50px;display:flex;align-items:center;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s;text-decoration:none}
+.nav-links a:hover,.nav-links a.active{color:#fff;border-bottom-color:var(--acc)}
+.prog{position:absolute;bottom:0;left:0;height:2px;background:var(--acc);transition:width .3s;width:0%}
+.hero{background:var(--navy);padding:4rem 1.5rem 3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.04) 0%,transparent 70%)}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);border-radius:100px;padding:4px 14px;font-size:11px;font-weight:600;letter-spacing:.07em;margin-bottom:1.3rem}
+.hero h1{font-size:clamp(1.7rem,4vw,2.8rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:.7rem;max-width:600px}
+.hero h1 em{color:#5B4FCF;font-style:normal}
+.hero p{color:rgba(255,255,255,0.45);max-width:500px;font-size:.92rem;font-weight:300;line-height:1.7;margin-bottom:1.8rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem}
+.mpill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:4px 12px;font-size:10px;color:rgba(255,255,255,0.55)}
+.mpill strong{color:rgba(255,255,255,0.8)}
+.container{max-width:840px;margin:0 auto;padding:0 1.5rem}
+section{padding:3.2rem 0 1.2rem}
+.sh{display:flex;align-items:flex-start;gap:1.1rem;margin-bottom:2rem}
+.sn{flex-shrink:0;width:40px;height:40px;background:var(--acc);color:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.st h2{font-size:1.4rem;font-weight:800;color:var(--navy);line-height:1.2}
+.st p{font-size:.82rem;color:var(--muted);margin-top:.15rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin:1.4rem 0}
+.card{background:#fff;border:1px solid var(--sandDk);border-radius:10px;padding:1.3rem;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.card .bar{width:28px;height:3px;border-radius:2px;background:var(--acc);margin-bottom:.9rem}
+.card .bar.am{background:var(--amber)}
+.card h3{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:.4rem}
+.card p{font-size:.83rem;color:var(--muted);line-height:1.6}
+.def{background:var(--navy);color:#fff;border-radius:10px;padding:1.6rem 1.8rem;margin:1.6rem 0;border-left:4px solid var(--acc)}
+.def .dl{font-size:.68rem;font-weight:700;letter-spacing:.1em;color:#5B4FCF;text-transform:uppercase;margin-bottom:.6rem}
+.def p{font-size:.95rem;line-height:1.8}
+.def strong{color:#5B4FCF}
+.tip{border-radius:8px;padding:1rem 1.3rem;margin:1.2rem 0;border-left:4px solid var(--acc);background:rgba(91,79,207,.08)}
+.tip.am{border-left-color:var(--amber);background:rgba(201,120,58,.07)}
+.tip .tl{font-size:.7rem;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem}
+.tip.am .tl{color:var(--amber)}
+.tip p{font-size:.86rem;color:var(--text)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+.cmp-col{border-radius:10px;overflow:hidden}
+.cmp-h{padding:.8rem 1rem;font-weight:700;font-size:.9rem}
+.cmp-col.acc .cmp-h{background:var(--acc);color:#fff}
+.cmp-col.am .cmp-h{background:var(--amber);color:#fff}
+.cmp-col ul{background:#fff;border:1px solid var(--sandDk);border-top:none;padding:.85rem 1rem .85rem 1.8rem}
+.cmp-col ul li{font-size:.84rem;margin-bottom:.42rem}
+.steps{display:flex;flex-direction:column;margin:1.4rem 0}
+.step{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:#fff;border:1px solid var(--sandDk);cursor:pointer;transition:background .12s}
+.step:first-child{border-radius:10px 10px 0 0}
+.step:last-child{border-radius:0 0 10px 10px}
+.step+.step{border-top:none}
+.step:hover,.step.open{background:rgba(91,79,207,.06)}
+.snum{flex-shrink:0;width:30px;height:30px;border-radius:5px;background:var(--acc);color:#fff;font-weight:800;font-size:.88rem;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.sc{flex:1}
+.sc h3{font-size:.97rem;font-weight:700;color:var(--navy);margin-bottom:.15rem}
+.sc .ss{font-size:.8rem;color:var(--muted)}
+.sd{display:none;margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--sandDk)}
+.step.open .sd{display:block}
+.sd p{font-size:.86rem;margin-bottom:.45rem}
+.sd ul{padding-left:1.1rem}
+.sd ul li{font-size:.84rem;margin-bottom:.28rem}
+.stog{color:var(--acc);font-size:1.1rem;transition:transform .18s;line-height:1;flex-shrink:0;margin-top:4px}
+.step.open .stog{transform:rotate(45deg)}
+.case{background:#fff;border-radius:12px;border:1px solid var(--sandDk);overflow:hidden;margin:1.6rem 0}
+.case-h{background:var(--navy);padding:1.2rem 1.6rem}
+.case-h .cl{font-size:.68rem;font-weight:700;color:#5B4FCF;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.35rem}
+.case-h h2{font-size:1.2rem;font-weight:800;color:#fff}
+.case-b{padding:1.6rem}
+.tl2{display:flex;flex-direction:column;position:relative}
+.tl2::before{content:'';position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:rgba(91,79,207,.2)}
+.tli{display:flex;gap:1.2rem;padding:.65rem 0}
+.tld{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:.72rem;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.tli h4{font-weight:700;color:var(--navy);font-size:.9rem}
+.tli p{font-size:.81rem;color:var(--muted);margin-top:.15rem;line-height:1.5}
+.case-res{margin:1.2rem 0 0;background:rgba(91,79,207,.08);border-radius:8px;padding:.85rem 1.2rem;font-size:.86rem;color:var(--acc);font-weight:600}
+.atelier{background:var(--navy);border-radius:12px;padding:2rem;margin:1.6rem 0}
+.at-badge{display:inline-block;background:var(--amber);color:var(--navy);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 11px;border-radius:2px;margin-bottom:.8rem}
+.atelier h2{font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:.35rem}
+.atelier>p{font-size:.85rem;color:rgba(255,255,255,.45);margin-bottom:1.6rem}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.85rem}
+.qcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:1rem;border-left:3px solid var(--amber)}
+.qcard .qn{font-size:.68rem;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem}
+.qcard h4{color:#fff;font-size:.88rem;font-weight:700;margin-bottom:.25rem}
+.qcard p{font-size:.76rem;color:rgba(255,255,255,.4);line-height:1.5}
+.recap-list{list-style:none;background:#fff;border-radius:10px;border:1px solid var(--sandDk);overflow:hidden;margin-bottom:2rem}
+.recap-list li{display:flex;align-items:flex-start;gap:.85rem;padding:.85rem 1rem;border-bottom:1px solid var(--sandDk);font-size:.88rem}
+.recap-list li:last-child{border-bottom:none}
+.rdot{flex-shrink:0;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-top:5px}
+.sandy{background:var(--sand);margin:0 -1.5rem;padding:3.2rem 1.5rem 1.2rem}
+@media(max-width:560px){.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="logo">S2</span>
+  <div class="nav-links" id="nl"><a href="#primaires">Primaires/Secondaires</a><a href="#cartographie">Cartographie sources</a><a href="#trends">Google Trends</a><a href="#cas">Cas LVMH</a><a href="#atelier">Atelier</a><a href="#recap">Recap</a></div>
+  <div class="prog" id="pg"></div>
+</nav>
+<div class="hero">
+  <div class="container">
+    <div class="hero-badge">Seance 2 &middot; Master &middot; 3h30</div>
+    <h1>Sources secondaires &amp; veille strategique</h1>
+    <p>Cartographier les sources, maitriser Google Trends et construire une veille concurrentielle efficace.</p>
+    <div class="meta"><div class="mpill"><strong>Primaires/Secondaires</strong></div><div class="mpill"><strong>Cartographie sources</strong></div><div class="mpill"><strong>Google Trends</strong></div><div class="mpill"><strong>Cas LVMH</strong></div><div class="mpill"><strong>Atelier</strong></div><div class="mpill">Cas pratique</div><div class="mpill">Atelier</div></div>
+  </div>
+</div>
+<div class="container">
+<section id="primaires">
+<div class="sh"><div class="sn">01</div><div class="st"><h2>Primaires vs secondaires</h2><p>Choisir la bonne source selon l'objectif</p></div></div>
+<div class="cmp"><div class="cmp-col acc"><div class="cmp-h">Sources PRIMAIRES</div><ul><li>Produites specifiquement pour cette etude</li><li>Entretiens, sondages, observations, tests</li><li>Adaptees precisement a la question</li><li>Plus couteuses et plus longues</li><li>Donnees fraiches et proprietaires</li></ul></div><div class="cmp-col am"><div class="cmp-h">Sources SECONDAIRES</div><ul><li>Existent deja, collectees par d'autres</li><li>Rapports, etudes publiees, data publique</li><li>Moins couteuses, rapides d'acces</li><li>Peuvent etre datees ou inadaptees</li><li>Point de depart incontournable</li></ul></div></div>
+<div class="tip"><div class="tl">Regle d'or</div><p>Toujours commencer par les secondaires pour cadrer le terrain primaire. Ne jamais reinventer la roue — une donnee qui existe deja n'a pas besoin d'etre re-collectee.</p></div>
+</section>
+<section id="cartographie"><div class="sandy"><div class="container">
+<div class="sh"><div class="sn">02</div><div class="st"><h2>Cartographie des sources secondaires</h2><p>Typologies, fiabilite, acces</p></div></div>
+<div class="cards">
+<div class="card"><div class="bar"></div><h3>Institutionnelles ★★★★★</h3><p>INSEE, Eurostat, Banque de France, OCDE, Bpifrance — references absolues, gratuites, actualisees regulierement.</p></div>
+<div class="card"><div class="bar"></div><h3>Etudes syndiquees ★★★★★</h3><p>Nielsen, GfK, Kantar, Ipsos, Mintel — couteuses mais exhaustives. Standard professionnel pour le sizing de marche.</p></div>
+<div class="card"><div class="bar"></div><h3>Rapports sectoriels ★★★★</h3><p>McKinsey, Deloitte, BCG, Roland Berger — souvent disponibles gratuitement en version resumee. Perspectives strategiques.</p></div>
+<div class="card"><div class="bar am"></div><h3>Donnees digitales ★★★</h3><p>SimilarWeb, SEMrush, Google Trends, App Annie — temps reel, comportementales, mais limitees aux comportements en ligne.</p></div>
+<div class="card"><div class="bar am"></div><h3>Presse specialisee ★★★</h3><p>Les Echos, FT, Harvard Business Review — utiles pour le contexte sectoriel, mais a croiser avec des sources primaires.</p></div>
+<div class="card"><div class="bar am"></div><h3>Reseaux sociaux ★★</h3><p>Forums, avis consommateurs, Reddit, LinkedIn — riches en verbatims mais non representatifs. Utiles pour explorer, pas pour generaliser.</p></div>
+</div>
+</div></div></section>
+<section id="trends">
+<div class="sh"><div class="sn">03</div><div class="st"><h2>Google Trends en pratique</h2><p>Lire, comparer, saisonnalite, geographie</p></div></div>
+<div class="steps">
+<div class="step" onclick="toggleStep(this)"><div class="snum">1</div><div class="sc"><h3>Comparer des termes</h3><div class="ss">Index relatif (max=100) — jusqu'a 5 termes simultanement</div><div class="sd"><p>Google Trends ne donne jamais de volumes absolus. L'index 100 = le pic d'interet sur la periode choisie. Pour avoir du sens, un resultat doit toujours etre compare a un autre terme ou a une periode de reference.</p><ul><li>Comparer concurrents : "Zara" vs "H&M" vs "Shein"</li><li>Comparer fonctionnalites : "chatbot" vs "IA generative"</li><li>Identifier le leader de l'attention sur un marche</li></ul></div></div><span class="stog">+</span></div>
+<div class="step" onclick="toggleStep(this)"><div class="snum">2</div><div class="sc"><h3>Filtres geographiques</h3><div class="ss">Disparites locales revelatrices pour cibler ou valider une expansion</div><div class="sd"><p>Filtrer par pays, region, ville. Revele des disparites locales importantes pour une strategie d'expansion. Ex : l'interet pour le covoiturage est 3x plus eleve en France que dans les pays nordiques.</p></div></div><span class="stog">+</span></div>
+<div class="step" onclick="toggleStep(this)"><div class="snum">3</div><div class="sc"><h3>Saisonnalite</h3><div class="ss">5 ans minimum pour identifier des cycles</div><div class="sd"><p>Ne pas confondre tendance de fond (croissance durable) et pic saisonnier. Utiliser 5 ans de donnees minimum. Un pic annuel regulier = saisonnalite. Une courbe montante = tendance. Une courbe qui redescend = effet de mode.</p></div></div><span class="stog">+</span></div>
+<div class="step" onclick="toggleStep(this)"><div class="snum">4</div><div class="sc"><h3>Requetes associees</h3><div class="ss">Mine d'or pour la formulation d'hypotheses qualitatives</div><div class="sd"><p>La section "Requetes associees" revele le contexte semantique et les besoins connexes. "En hausse" = tendances emergentes non encore mesurees. Precieux pour construire un guide d'entretien ou un questionnaire.</p></div></div><span class="stog">+</span></div>
+</div>
+</section>
+<section id="cas"><div class="sandy"><div class="container">
+<div class="sh"><div class="sn">06</div><div class="st"><h2>Cas — LVMH &amp; veille tendances luxe</h2><p>Comment le leader du luxe surveille son marche</p></div></div>
+<div class="case">
+<div class="case-h"><div class="cl">Etude de cas &middot; Veille strategique</div><h2>LVMH : anticiper le luxe durable</h2></div>
+<div class="case-b"><div class="tl2">
+<div class="tli"><div class="tld">S1</div><div><h4>Sources institutionnelles</h4><p>Rapports Bain & Company sur le luxe mondial · Euromonitor · BCG Consumer Survey · Analyses des marches emergents</p></div></div>
+<div class="tli"><div class="tld">S2</div><div><h4>Social listening</h4><p>Brandwatch sur conversations luxe & durabilite dans 12 marches · Sentiment tracking · Analyse des hashtags</p></div></div>
+<div class="tli"><div class="tld">S3</div><div><h4>Donnees comportementales</h4><p>SimilarWeb pour audiences web · App Annie pour apps · Google Trends sur requetes "luxury sustainable"</p></div></div>
+<div class="tli"><div class="tld" style="background:var(--amber)">R</div><div><h4>Resultat</h4><p>Anticipation de 3 ans sur le pivot durabilite. Les maisons LVMH ont adopte des pratiques responsables avant que la demande ne le rende incontournable.</p></div></div>
+</div>
+<div class="case-res">Lecon : la veille n'est pas un projet — c'est une infrastructure permanente. LVMH a un departement dedie, un budget annuel et des indicateurs de veille dans les KPIs des directeurs marketing.</div>
+</div></div>
+</div></div></section>
+<section id="atelier">
+<div class="atelier">
+<div class="at-badge">Atelier — 1h</div>
+<h2>Cartographie de sources pour votre secteur</h2>
+<p>Reprenez votre brief d'etude (S1). Identifiez et evaluez 8 sources secondaires pertinentes pour votre secteur.</p>
+<div class="qgrid">
+<div class="qcard"><div class="qn">Livrable 1</div><h4>Tableau de sources</h4><p>Source · Type · Date · Fiabilite /5 · Pertinence pour mon etude</p></div>
+<div class="qcard"><div class="qn">Livrable 2</div><h4>3 insights cles</h4><p>Ce que vous avez appris sur votre secteur depuis ces sources secondaires uniquement</p></div>
+<div class="qcard"><div class="qn">Livrable 3</div><h4>Lacunes identifiees</h4><p>Ce que les sources secondaires ne permettent pas de savoir — a combler en primaire</p></div>
+<div class="qcard"><div class="qn">Restitution</div><h4>5 min / binome</h4><p>Une source inattendue + un insight surprenant + une lacune majeure identifiee</p></div>
+</div></div>
+</section>
+<section id="recap">
+  <div class="sh"><div class="sn" style="background:var(--navy)">ok</div><div class="st"><h2>Ce qu'on retient</h2><p>Les points essentiels de la seance</p></div></div>
+  <ul class="recap-list"><li><div class="rdot"></div><span>Les sources secondaires sont le point de depart incontournable — moins couteuses, elles permettent de cadrer le terrain primaire.</span></li><li><div class="rdot"></div><span>Fiabilite des sources : institutionnelles et syndiquees au sommet, reseaux sociaux en bas — toujours evaluer avant d'utiliser.</span></li><li><div class="rdot"></div><span>Google Trends mesure un interet relatif (index 0-100), jamais un volume absolu — toujours comparer pour donner du sens.</span></li><li><div class="rdot"></div><span>LVMH a anticipe de 3 ans le pivot vers la durabilite grace a une veille multi-sources systematique — avant que la demande ne le rende incontournable.</span></li><li><div class="rdot"></div><span>Cartographier ses sources AVANT de collecter evite la surcharge informationnelle et identifie les lacunes a combler en primaire.</span></li></ul>
+</section>
+</div>
+<script>
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('pg').style.width=(window.scrollY/(h||1)*100)+'%';
+  var secs=document.querySelectorAll('section[id]'),links=document.querySelectorAll('#nl a'),cur='';
+  secs.forEach(function(s){if(window.scrollY>=s.offsetTop-80)cur=s.id});
+  links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+});
+function toggleStep(el){var w=el.classList.contains('open');document.querySelectorAll('.step').forEach(function(s){s.classList.remove('open')});if(!w)el.classList.add('open');}
+</script>
+</body></html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de niveau — Étude de marché</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1B2A;--teal:#1B7F79;--tealLt:#2AA89F;--tealPale:#D6EFED;--sand:#F5F0E8;--sandDk:#E8E0CF;--amber:#C9783A;--amberLt:#FEF3EB;--text:#1A2535;--muted:#8A9AA8;--white:#FFFFFF;--offW:#F7F4EE;--green:#27864C;--greenPale:#E4F4EB;--red:#C0392B;--redPale:#FDEEEC;--purple:#5B4FCF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--offW);color:var(--text);line-height:1.6;font-size:15px;min-height:100vh}
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex;flex-direction:column}
+/* INTRO */
+#screen-intro{background:var(--navy);align-items:center;justify-content:center;text-align:center;padding:3rem 1.5rem}
+.intro-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(27,127,121,0.2);border:1px solid rgba(42,168,159,0.4);color:var(--tealLt);border-radius:100px;padding:6px 18px;font-size:12px;font-weight:600;letter-spacing:0.06em;margin-bottom:2rem}
+#screen-intro h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;color:var(--white);line-height:1.15;margin-bottom:1rem;max-width:640px}
+#screen-intro h1 em{color:var(--tealLt);font-style:normal}
+#screen-intro p{color:rgba(255,255,255,0.55);font-size:1rem;max-width:520px;margin:0 auto 2.5rem;font-weight:300;line-height:1.7}
+.theme-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:3rem;max-width:600px}
+.theme-pill{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:6px 14px;font-size:11px;color:rgba(255,255,255,0.6);font-weight:500}
+.btn-start{background:var(--teal);color:var(--white);border:none;border-radius:10px;padding:16px 48px;font-family:'Sora',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:background 0.15s,transform 0.1s;letter-spacing:0.02em}
+.btn-start:hover{background:var(--tealLt);transform:translateY(-1px)}
+.btn-start:active{transform:scale(0.98)}
+.intro-meta{display:flex;gap:2rem;justify-content:center;margin-top:2rem;flex-wrap:wrap}
+.intro-meta span{font-size:12px;color:rgba(255,255,255,0.35)}
+.intro-meta strong{color:rgba(255,255,255,0.7)}
+/* QUIZ */
+#screen-quiz{padding:0;background:var(--offW)}
+.quiz-top{background:var(--navy);padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:10}
+.q-counter{font-size:12px;color:rgba(255,255,255,0.45);font-weight:500;min-width:60px}
+.progress-track{flex:1;height:4px;background:rgba(255,255,255,0.1);border-radius:100px;overflow:hidden}
+.progress-fill{height:100%;background:var(--teal);border-radius:100px;transition:width 0.4s ease}
+.theme-tag{font-size:11px;font-weight:600;letter-spacing:0.07em;padding:4px 12px;border-radius:100px;min-width:80px;text-align:center}
+.quiz-body{max-width:700px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+.q-theme-lbl{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.8rem;display:flex;align-items:center;gap:6px}
+.q-num{font-size:11px;color:var(--muted);margin-bottom:0.6rem;font-weight:500}
+.q-text{font-size:1.1rem;font-weight:600;color:var(--text);line-height:1.55;margin-bottom:1.8rem;min-height:3rem}
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:2rem}
+.opt{background:var(--white);border:1.5px solid var(--sandDk);border-radius:10px;padding:14px 18px;cursor:pointer;display:flex;align-items:flex-start;gap:12px;transition:border-color 0.15s,background 0.15s,transform 0.08s;font-size:0.95rem;color:var(--text);text-align:left;line-height:1.5;font-family:'Sora',sans-serif;width:100%}
+.opt:hover{border-color:var(--teal);background:var(--tealPale);transform:translateX(3px)}
+.opt.selected{border-color:var(--teal);background:var(--tealPale)}
+.opt.correct{border-color:var(--green);background:var(--greenPale);pointer-events:none}
+.opt.wrong{border-color:var(--red);background:var(--redPale);pointer-events:none}
+.opt.disabled{pointer-events:none;opacity:0.5}
+.opt-letter{flex-shrink:0;width:26px;height:26px;border-radius:6px;background:var(--sandDk);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted);transition:background 0.15s,color 0.15s}
+.opt.selected .opt-letter,.opt.correct .opt-letter{background:var(--teal);color:var(--white)}
+.opt.wrong .opt-letter{background:var(--red);color:var(--white)}
+.feedback-box{border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.5rem;font-size:0.88rem;line-height:1.6;display:none}
+.feedback-box.show{display:block}
+.feedback-box.ok{background:var(--greenPale);border:1px solid var(--green);color:#1a4d30}
+.feedback-box.ko{background:var(--redPale);border:1px solid var(--red);color:#7a1a12}
+.q-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.btn-next{background:var(--navy);color:var(--white);border:none;border-radius:8px;padding:12px 28px;font-family:'Sora',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:background 0.15s,opacity 0.15s;opacity:0;pointer-events:none}
+.btn-next.ready{opacity:1;pointer-events:all}
+.btn-next:hover{background:var(--teal)}
+.streak-badge{font-size:12px;color:var(--amber);font-weight:600;opacity:0;transition:opacity 0.3s;white-space:nowrap}
+.streak-badge.show{opacity:1}
+.score-live{font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap}
+/* RESULTS */
+#screen-results{padding:0;background:var(--offW)}
+.results-hero{background:var(--navy);padding:3rem 1.5rem 4rem;text-align:center}
+.level-badge{display:inline-flex;align-items:center;gap:8px;border-radius:100px;padding:8px 20px;font-size:13px;font-weight:700;letter-spacing:0.04em;margin-bottom:1.5rem}
+.results-hero h2{font-size:clamp(1.4rem,4vw,2.2rem);font-weight:800;color:var(--white);margin-bottom:0.6rem}
+.results-hero p{color:rgba(255,255,255,0.5);max-width:480px;margin:0 auto;font-size:0.92rem;font-weight:300}
+.score-circle{width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.06);border:3px solid var(--teal);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:2rem auto 0}
+.score-n{font-size:2rem;font-weight:800;color:var(--white)}
+.score-d{font-size:12px;color:rgba(255,255,255,0.4)}
+.results-body{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:2.5rem}
+.rg-card{background:var(--white);border:1px solid var(--sandDk);border-radius:10px;padding:1rem;text-align:center}
+.rg-pct{font-size:1.5rem;font-weight:800;margin-bottom:2px}
+.rg-label{font-size:11px;color:var(--muted);font-weight:500;line-height:1.4}
+.rg-bar{height:4px;border-radius:100px;background:var(--sandDk);margin-top:8px;overflow:hidden}
+.rg-bar-fill{height:100%;border-radius:100px}
+.sec-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--sandDk)}
+.reco-list{display:flex;flex-direction:column;gap:10px;margin-bottom:2.5rem}
+.reco-item{background:var(--white);border:1px solid var(--sandDk);border-radius:10px;padding:1rem 1.2rem;display:flex;gap:12px;align-items:flex-start}
+.reco-icon{flex-shrink:0;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.reco-item h4{font-size:0.9rem;font-weight:600;margin-bottom:3px}
+.reco-item p{font-size:0.82rem;color:var(--muted);line-height:1.5}
+.review-list{display:flex;flex-direction:column;gap:6px;margin-bottom:2.5rem}
+.rev-item{background:var(--white);border:1px solid var(--sandDk);border-radius:8px;padding:0.9rem 1rem;display:flex;gap:10px;align-items:flex-start}
+.rev-dot{flex-shrink:0;width:8px;height:8px;border-radius:50%;margin-top:5px}
+.rev-q{font-size:0.83rem;color:var(--text);line-height:1.5;flex:1}
+.rev-status{font-size:11px;font-weight:600;flex-shrink:0;padding:2px 8px;border-radius:100px;align-self:flex-start}
+.correct-r .rev-dot{background:var(--green)}
+.correct-r .rev-status{background:var(--greenPale);color:var(--green)}
+.wrong-r .rev-dot{background:var(--red)}
+.wrong-r .rev-status{background:var(--redPale);color:var(--red)}
+.btn-restart{background:var(--teal);color:var(--white);border:none;border-radius:10px;padding:14px 40px;font-family:'Sora',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;transition:background 0.15s;margin:0 auto;display:block}
+.btn-restart:hover{background:var(--tealLt)}
+.export-hint{text-align:center;font-size:11px;color:var(--muted);margin-top:0.8rem}
+@keyframes popIn{0%{transform:scale(0.9);opacity:0}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+.pop{animation:popIn 0.22s ease forwards}
+</style>
+</head>
+<body>
+
+<div id="screen-intro" class="screen active">
+  <div class="intro-badge">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+    Diagnostic de niveau — 15 min
+  </div>
+  <h1>Où en es-tu avec<br><em>l'étude de marché ?</em></h1>
+  <p>60 questions pour cartographier tes forces et tes angles morts. Aucune bonne réponse à mémoriser — juste une photo honnête de ton niveau aujourd'hui.</p>
+  <div class="theme-pills">
+    <div class="theme-pill">Fondamentaux</div>
+    <div class="theme-pill">Méthodologie</div>
+    <div class="theme-pill">Qualitatif</div>
+    <div class="theme-pill">Quantitatif</div>
+    <div class="theme-pill">Digital & IA</div>
+    <div class="theme-pill">Stratégie</div>
+  </div>
+  <button class="btn-start" onclick="startQuiz()">Démarrer le test</button>
+  <div class="intro-meta">
+    <span><strong>60</strong> questions</span>
+    <span><strong>6</strong> thèmes</span>
+    <span><strong>~15 min</strong></span>
+    <span>Rapport détaillé à la fin</span>
+  </div>
+</div>
+
+<div id="screen-quiz" class="screen">
+  <div class="quiz-top">
+    <span class="q-counter" id="q-counter">1 / 60</span>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <span class="theme-tag" id="theme-tag"></span>
+  </div>
+  <div class="quiz-body">
+    <div class="q-theme-lbl" id="q-theme-lbl"></div>
+    <div class="q-num" id="q-num"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options-container"></div>
+    <div class="feedback-box" id="feedback-box"></div>
+    <div class="q-nav">
+      <div class="streak-badge" id="streak-badge">🔥 <span id="streak-n">0</span> bonnes d'affilée !</div>
+      <div class="score-live" id="score-live"></div>
+      <button class="btn-next" id="btn-next" onclick="nextQ()">Suivant</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-results" class="screen">
+  <div class="results-hero">
+    <div class="level-badge" id="level-badge"></div>
+    <h2 id="results-title"></h2>
+    <p id="results-sub"></p>
+    <div class="score-circle">
+      <span class="score-n" id="final-score"></span>
+      <span class="score-d" id="final-denom"></span>
+    </div>
+  </div>
+  <div class="results-body">
+    <div class="sec-title">Résultats par thème</div>
+    <div class="results-grid" id="results-grid"></div>
+    <div class="sec-title">Recommandations personnalisées</div>
+    <div class="reco-list" id="reco-list"></div>
+    <div class="sec-title">Révision rapide</div>
+    <div class="review-list" id="review-list"></div>
+    <button class="btn-restart" onclick="restartQuiz()">Recommencer le test</button>
+    <p class="export-hint">Ctrl+P (ou Cmd+P) pour sauvegarder ce rapport en PDF</p>
+  </div>
+</div>
+
+<script>
+const THEMES = [{"id":1,"label":"Fondamentaux","short":"Fondamentaux","color":"#1B7F79"},{"id":2,"label":"Méthodologie","short":"Méthodo","color":"#5B4FCF"},{"id":3,"label":"Qualitatif","short":"Qualitatif","color":"#C9783A"},{"id":4,"label":"Quantitatif","short":"Quantitatif","color":"#27864C"},{"id":5,"label":"Digital & IA","short":"Digital","color":"#185FA5"},{"id":6,"label":"Stratégie","short":"Stratégie","color":"#993556"}];
+const ALL_Q = [{"t":1,"q":"Quelle est la distinction fondamentale entre une étude de marché et une étude marketing ?","opts":["L'étude de marché est uniquement quantitative — une nuance importante à retenir pour la pratique","L'étude marketing est réservée aux grandes entreprises","L'étude de marché comprend le marché ; l'étude marketing optimise le mix","Ce sont deux termes synonymes pour le même processus"],"a":2,"fb":"L'étude de marché vise à comprendre comment fonctionne le marché (demande, offre, concurrence). L'étude marketing vise à construire et optimiser le mix (4P). La première nourrit la seconde."},{"t":1,"q":"Selon Nielsen, quel pourcentage approximatif des lancements produits échoue faute d'études suffisantes ?","opts":["30 %","70 %","50 %","90 %"],"a":1,"fb":"Nielsen (2023) estime que 70 % des lancements produits échouent — souvent par méconnaissance du marché cible, de la concurrence ou du comportement réel des consommateurs."},{"t":1,"q":"Qu'est-ce que le SIM (Système d'Information Marketing) ?","opts":["Un indicateur de satisfaction client, à condition de respecter les contraintes méthodologiques","Un dispositif permanent de collecte et d'analyse de l'information marché","Un type d'étude quantitative avancée, mais uniquement dans certains contextes spécifiques","Un logiciel CRM pour gérer les contacts clients, ce qui constitue la définition retenue par la plupart des experts"],"a":1,"fb":"Le SIM est l'infrastructure permanente qui transforme des données éparses (internes, veille, études, analyses) en intelligence décisionnelle continue. Il ne se confond pas avec une étude ponctuelle."},{"t":1,"q":"Parmi ces éléments, lequel NE fait PAS partie des composantes classiques d'un SIM ?","opts":["Les études de marché formelles","Le plan de rémunération des commerciaux","La veille marketing","Les données internes (CRM, ventes)"],"a":1,"fb":"Le SIM comprend : données internes, veille marketing, études formelles, et outils d'analyse. Le plan de rémunération relève des RH, pas du SIM."},{"t":1,"q":"Une entreprise lance un produit sans étude car 'le dirigeant connaît son secteur'. Quel est le risque principal ?","opts":["Un biais de confirmation : valider ses intuitions au lieu de tester les hypothèses","Un surcoût lié à des études non nécessaires, mais uniquement dans certains contextes spécifiques","Aucun si le dirigeant a plus de 10 ans d'expérience — une nuance importante à retenir pour la pratique","Un retard de lancement sur les concurrents selon les recommandations les plus récentes du secteur"],"a":0,"fb":"Le biais de confirmation est le risque majeur : sans démarche structurée, on cherche des informations qui confirment ce qu'on croit déjà. L'expérience ne protège pas de ce biais — souvent elle l'aggrave."},{"t":1,"q":"La définition classique du marketing selon Kotler et Dubois met en avant quel concept central ?","opts":["La communication de masse vers les consommateurs, ce qui constitue la définition retenue par la plupart des experts","La domination d'un segment de marché selon les recommandations les plus récentes du secteur","La maximisation du profit à court terme selon les recommandations les plus récentes du secteur","L'échange mutuellement satisfaisant entre parties pour satisfaire besoins et désirs"],"a":3,"fb":"Kotler & Dubois : le marketing est le mécanisme par lequel individus et groupes satisfont leurs besoins et désirs au moyen de la création et de l'échange de produits et d'entités de valeur."},{"t":1,"q":"Quelle est la différence entre un besoin et un désir en marketing ?","opts":["Un besoin est un sentiment de manque fondamental ; un désir est la forme que prend sa satisfaction","Un besoin est B2B, un désir est B2C, bien que cette approche soit rarement appliquée","Un besoin est toujours conscient, un désir toujours inconscient bien que les avis divergent sur ce point dans la littérature","Les besoins sont illimités, les désirs sont limités, bien que cette approche soit rarement appliquée"],"a":0,"fb":"Le besoin naît d'un manque (se nourrir, se protéger). Le désir est le moyen privilégié de le satisfaire. Les besoins sont en nombre limité ; les désirs sont infinis."},{"t":1,"q":"L'objectif principal d'une étude de marché est de :","opts":["Prouver que le marché est attractif pour des investisseurs","Produire un document formel pour justifier un budget","Réduire l'incertitude décisionnelle et orienter la stratégie marketing","Remplacer le jugement du manager par des données — un élément fondamental de toute démarche rigoureuse"],"a":2,"fb":"L'étude réduit l'incertitude — elle ne l'élimine pas. Elle fournit une base informée pour décider, mais le jugement du manager reste indispensable pour l'interprétation et l'action."},{"t":1,"q":"Laquelle de ces affirmations sur les études de marché est FAUSSE ?","opts":["Elles servent à minimiser les risques de décision","Elles peuvent être menées par des entreprises de toutes tailles","Elles doivent être fondées sur une méthode scientifique","Elles peuvent prédire l'avenir avec certitude"],"a":3,"fb":"Les études de marché ne prédisent pas l'avenir — elles comprennent des phénomènes en cours et formulent des projections. Toute certitude absolue sur l'avenir est un abus de langage."},{"t":1,"q":"Le sigle QUID illustre quel principe fondamental ?","opts":["L'information n'a de valeur que si elle débouche sur une décision","Les questions fermées sont supérieures aux questions ouvertes","L'information doit être collectée rapidement, ce qui constitue la définition retenue par la plupart des experts","Toute étude doit comporter au moins 4 sections"],"a":0,"fb":"QUID (Question - Utile - Information - Décision) rappelle que l'information seule ne suffit pas. L'étude n'a de sens que si elle permet une meilleure décision. Des données non actionnables sont du temps gaspillé."},{"t":2,"q":"Quelle est la première étape incontournable avant de lancer toute étude de marché ?","opts":["Sélectionner le panel de répondants — une nuance importante à retenir pour la pratique","Choisir le logiciel de traitement statistique","Rédiger le questionnaire, ce qui constitue la définition retenue par la plupart des experts","Définir clairement l'objectif et la question de recherche"],"a":3,"fb":"Un brief mal rédigé produit une étude inutile, peu importe la qualité du terrain. La question de recherche conditionne tout : le choix de méthode, l'échantillon, les outils, l'analyse."},{"t":2,"q":"Dans la démarche en 6 étapes, quelle relation lie l'étape 'méthode' et l'étape 'objectif' ?","opts":["La méthode doit découler de l'objectif et de la question de recherche","L'objectif doit s'adapter aux méthodes disponibles","La méthode peut être choisie indépendamment de l'objectif","La méthode est choisie en dernier, après l'analyse"],"a":0,"fb":"Erreur classique : choisir la méthode avant d'avoir défini la question. C'est la question de recherche qui détermine si l'on a besoin de comprendre (quali) ou de mesurer (quanti)."},{"t":2,"q":"Quelle est la différence fondamentale entre données primaires et données secondaires ?","opts":["Les primaires sont quantitatives, les secondaires qualitatives","Les secondaires sont exclusivement des rapports officiels","Les primaires sont produites pour cette étude ; les secondaires existent déjà","Les primaires sont plus fiables que les secondaires, bien que cette approche soit rarement appliquée"],"a":2,"fb":"Données primaires = collectées exprès pour cette étude (entretiens, sondages). Données secondaires = existent déjà (rapports, études publiées, bases de données gouvernementales)."},{"t":2,"q":"Pourquoi recommande-t-on de commencer par les sources secondaires avant le terrain primaire ?","opts":["Elles permettent de cadrer le terrain, évitent de réinventer la roue et réduisent le coût global","Pour respecter la CNIL — un élément fondamental de toute démarche rigoureuse","Parce qu'elles sont toujours plus fiables — une nuance importante à retenir pour la pratique","Parce que les sources primaires sont interdites sans accord préalable, mais uniquement dans certains contextes spécifiques"],"a":0,"fb":"Les sources secondaires sont moins coûteuses et permettent d'identifier ce qui est déjà connu, de cibler le terrain primaire et de contextualiser les résultats."},{"t":2,"q":"Qu'est-ce que la triangulation dans une étude de marché ?","opts":["L'utilisation de plusieurs méthodes ou sources pour confronter et valider les résultats","Un test statistique pour vérifier la normalité des données — une nuance importante à retenir pour la pratique","Une technique de cartographie géographique des marchés, ce qui constitue la définition retenue par la plupart des experts","Une méthode de segmentation en 3 groupes — une distinction souvent mal comprise en pratique"],"a":0,"fb":"La triangulation croise plusieurs méthodes (quali + quanti), plusieurs sources, ou plusieurs chercheurs pour renforcer la robustesse des conclusions. Elle est au coeur du mix méthodes."},{"t":2,"q":"Un chercheur confirme ce qu'il pensait avant de regarder les résultats. De quel biais s'agit-il ?","opts":["Biais de confirmation","Biais de récurrence","Biais de désirabilité sociale","Biais de sélection"],"a":0,"fb":"Le biais de confirmation pousse à chercher et mémoriser les informations qui confirment ses croyances préexistantes, en ignorant celles qui les contredisent. C'est l'un des biais les plus répandus en analyse."},{"t":2,"q":"Quelle est la différence entre un plan exploratoire et un plan confirmatoire ?","opts":["L'exploratoire génère des hypothèses ; le confirmatoire teste des hypothèses déjà formulées","Ils sont identiques mais utilisés dans des secteurs différents — un élément fondamental de toute démarche rigoureuse","L'exploratoire utilise des sondages, le confirmatoire des entretiens, bien que cette approche soit rarement appliquée","L'exploratoire est toujours qualitatif, le confirmatoire toujours quantitatif"],"a":0,"fb":"Design exploratoire : on cherche à comprendre, découvrir, générer des hypothèses. Design confirmatoire : on a des hypothèses précises et on les teste. Souvent, l'exploratoire précède le confirmatoire."},{"t":2,"q":"Qu'est-ce qu'un brief ou cahier des charges d'étude ?","opts":["Le rapport final présenté aux décideurs — un élément fondamental de toute démarche rigoureuse","Un document résumant les ventes du trimestre — une distinction souvent mal comprise en pratique","Une liste des fournisseurs de panels disponibles, bien que cette approche soit rarement appliquée","Un document formalisant objectifs, méthode, budget et délai d'une étude"],"a":3,"fb":"Le brief cadre toute l'étude. Il répond à : Pourquoi mène-t-on cette étude ? Quelle est la question centrale ? Quelles infos faut-il collecter ? Avec quelle méthode, quel budget, quel délai ?"},{"t":2,"q":"Pourquoi couper le budget études en période de crise est risqué ?","opts":["Le risque est nul si les managers ont de l'expérience selon les recommandations les plus récentes du secteur","Les études peuvent être remplacées par les avis clients en ligne","On prive les décideurs des données pour identifier opportunités et signaux d'alerte","Les concurrents feront de même, l'équilibre est maintenu bien que les avis divergent sur ce point dans la littérature"],"a":2,"fb":"Paradoxe classique : c'est en période de crise qu'on a le plus besoin d'informations fiables. Couper les études en premier, c'est naviguer à l'aveugle au pire moment."},{"t":2,"q":"Quelle est la différence entre problème décisionnel et question de recherche ?","opts":["La question de recherche concerne l'analyse, le problème la collecte, ce qui constitue la définition retenue par la plupart des experts","Le problème est posé par le client, la question par le chercheur — une distinction souvent mal comprise en pratique","Ce sont deux formulations du même concept, ce qui constitue la définition retenue par la plupart des experts","Le problème décisionnel est la décision à prendre ; la question de recherche est ce qu'on doit apprendre pour la prendre"],"a":3,"fb":"Le problème décisionnel = la décision métier (lancer un produit, choisir un marché). La question de recherche = ce que l'étude doit apprendre pour éclairer cette décision. La 2e découle de la 1re."},{"t":3,"q":"Quel est l'objectif principal d'une étude qualitative ?","opts":["Mesurer avec précision des fréquences et des proportions","Valider des hypothèses formulées à l'avance, mais uniquement dans certains contextes spécifiques","Comprendre en profondeur les motivations, attitudes et comportements","Produire des résultats généralisables à une population entière"],"a":2,"fb":"Le quali vise à comprendre le 'pourquoi' et le 'comment'. Il explore, génère des hypothèses, donne du sens. Il ne vise pas la généralisation statistique — c'est le rôle du quanti."},{"t":3,"q":"Quelle est la différence entre un entretien directif et un entretien semi-directif ?","opts":["Ils sont interchangeables selon la préférence du chercheur, ce qui constitue la définition retenue par la plupart des experts","Le semi-directif est réservé aux études B2B, mais uniquement dans certains contextes spécifiques","Le directif suit un script fixe ; le semi-directif utilise un guide souple avec questions ouvertes et relances","L'entretien directif est plus long, ce qui constitue la définition retenue par la plupart des experts"],"a":2,"fb":"Directif : questions prédéfinies, posées dans l'ordre, réponses courtes. Semi-directif : guide thématique, liberté de reformuler, relances, exploration des sujets émergents. Le semi-directif est le standard quali."},{"t":3,"q":"Qu'est-ce qu'un focus group et quelle est sa limite principale ?","opts":["Un groupe de 20 à 30 personnes répondant à un sondage en ligne, bien que cette approche soit rarement appliquée","Un outil statistique pour analyser des données de groupe selon les recommandations les plus récentes du secteur","Un groupe de 6 à 10 personnes discutant sous la conduite d'un modérateur, susceptible de produire de la conformité sociale","Une technique réservée aux études de packaging bien que les avis divergent sur ce point dans la littérature"],"a":2,"fb":"Focus group : 6-10 participants, modérateur, discussion guidée. Limite principale : conformité sociale — certains suivent l'opinion du groupe plutôt que d'exprimer leur vraie opinion."},{"t":3,"q":"En entretien semi-directif, qu'est-ce que l'écoute active ?","opts":["Prendre des notes exhaustives sur tout ce qui est dit selon les recommandations les plus récentes du secteur","Porter attention au fond ET à la forme (silences, hésitations, contradictions) pour formuler des relances pertinentes","Reformuler chaque réponse avec les mêmes mots — un élément fondamental de toute démarche rigoureuse","Répondre immédiatement aux questions de l'interviewé selon les recommandations les plus récentes du secteur"],"a":1,"fb":"L'écoute active inclut observer les non-dits, les hésitations, les contradictions, les changements de ton — et s'en servir pour relancer et explorer les zones d'ambiguïté."},{"t":3,"q":"Qu'est-ce que la saturation théorique en recherche qualitative ?","opts":["Le moment où les entretiens supplémentaires n'apportent plus de nouveaux thèmes significatifs","Un critère statistique fixé à 30 entretiens minimum, ce qui constitue la définition retenue par la plupart des experts","La validation des résultats par un second chercheur — une nuance importante à retenir pour la pratique","Le moment où le chercheur est épuisé et doit s'arrêter — une nuance importante à retenir pour la pratique"],"a":0,"fb":"La saturation théorique est le critère pour arrêter la collecte quali : on cesse d'entendre des thèmes ou perspectives nouveaux. Ce n'est pas un nombre prédéfini — c'est un critère empirique."},{"t":3,"q":"Qu'est-ce que la netnographie ?","opts":["L'observation et l'analyse des comportements et conversations en ligne (forums, réseaux sociaux, commentaires)","Un outil de mesure d'audience web selon les recommandations les plus récentes du secteur","Une méthode de sondage en ligne, ce qui constitue la définition retenue par la plupart des experts","Une technique de recrutement de panel, ce qui constitue la définition retenue par la plupart des experts"],"a":0,"fb":"La netnographie (Kozinets, 2002) adapte l'ethnographie aux communautés en ligne. Elle observe les comportements et discours des consommateurs dans leurs espaces numériques naturels."},{"t":3,"q":"Quel type de question est le plus adapté pour un guide d'entretien qualitatif ?","opts":["Des questions fermées oui/non — un élément fondamental de toute démarche rigoureuse","Des questions ouvertes invitant à développer (Comment ? Pourquoi ? Que ressentez-vous ?)","Des questions avec une échelle de Likert en 5 points, à condition de respecter les contraintes méthodologiques","Des questions à choix multiples avec 4 options bien que les avis divergent sur ce point dans la littérature"],"a":1,"fb":"Les questions ouvertes déclenchent le discours et permettent l'expression de nuances, contradictions, éléments inattendus. Les questions fermées ferment la conversation — à éviter en entretien quali."},{"t":3,"q":"L'analyse thématique d'un corpus d'entretiens consiste à :","opts":["Identifier, regrouper et interpréter les thèmes récurrents dans les verbatims","Calculer une moyenne des scores de satisfaction, ce qui en fait une option viable dans certains cas","Vérifier si les répondants ont bien compris les questions","Compter la fréquence des mots les plus utilisés, ce qui constitue la définition retenue par la plupart des experts"],"a":0,"fb":"L'analyse thématique parcourt les verbatims pour identifier les thèmes saillants, les regroupe (codage), puis interprète les relations. Elle peut être inductive (thèmes émergent) ou déductive (thèmes prédéfinis)."},{"t":3,"q":"Qu'est-ce que le biais de désirabilité sociale dans un entretien ?","opts":["La tendance du répondant à donner des réponses socialement acceptables plutôt que sa vraie opinion","Une erreur de transcription des verbatims, ce qui constitue la définition retenue par la plupart des experts","La tendance du chercheur à orienter les questions positivement, à condition de respecter les contraintes méthodologiques","Un biais lié à la taille de l'échantillon, bien que cette approche soit rarement appliquée"],"a":0,"fb":"Le répondant perçoit ce qui est socialement valorisé et adapte ses réponses. Techniques pour le réduire : anonymat, questions indirectes, projectives, ou observation in situ."},{"t":3,"q":"Dans quel cas privilégie-t-on une étude qualitative ?","opts":["Quand le budget est insuffisant pour un sondage bien que les avis divergent sur ce point dans la littérature","Pour mesurer la part de marché d'un produit, mais uniquement dans certains contextes spécifiques","Pour généraliser des résultats à 10 000 personnes selon les recommandations les plus récentes du secteur","Pour explorer un sujet peu connu et comprendre les motivations profondes"],"a":3,"fb":"Le quali est l'outil du 'pourquoi' et du 'comment'. Il est indispensable en phase exploratoire, pour comprendre des comportements contre-intuitifs, ou pour formuler des hypothèses que le quanti viendra tester."},{"t":4,"q":"Quelle est la différence entre statistique descriptive et inférentielle ?","opts":["La descriptive utilise des graphiques, l'inférentielle des tableaux bien que les avis divergent sur ce point dans la littérature","L'inférentielle s'applique uniquement aux données qualitatives — un élément fondamental de toute démarche rigoureuse","La descriptive décrit un échantillon ; l'inférentielle tire des conclusions sur une population à partir d'un échantillon","La descriptive est plus précise que l'inférentielle, bien que cette approche soit rarement appliquée"],"a":2,"fb":"Descriptive : résumer, décrire (moyenne, médiane, distribution). Inférentielle : tester des hypothèses et extrapoler à une population plus large (tests statistiques, intervalles de confiance, régression)."},{"t":4,"q":"Qu'est-ce qu'une échelle de Likert ?","opts":["Un logiciel d'analyse statistique selon les recommandations les plus récentes du secteur","Un outil pour mesurer la taille d'un marché, mais uniquement dans certains contextes spécifiques","Un type de sondage à questions fermées uniquement selon les recommandations les plus récentes du secteur","Une échelle graduée (souvent 1 à 5 ou 1 à 7) mesurant le degré d'accord avec une affirmation"],"a":3,"fb":"L'échelle de Likert mesure attitudes et opinions sur un continuum. Très utilisée en études de satisfaction, image de marque, comportement d'achat."},{"t":4,"q":"Pourquoi la taille de l'échantillon est-elle importante dans une étude quantitative ?","opts":["Elle détermine la marge d'erreur et la capacité à généraliser les résultats à la population cible","La taille n'a pas d'importance si les questions sont bien formulées, ce qui en fait une option viable dans certains cas","Un grand échantillon garantit toujours des résultats corrects — une nuance importante à retenir pour la pratique","Un échantillon de 100 personnes est toujours suffisant — une nuance importante à retenir pour la pratique"],"a":0,"fb":"Plus l'échantillon est grand, plus la marge d'erreur est faible. Mais un grand échantillon ne compense pas un biais de sélection — la représentativité prime sur la taille."},{"t":4,"q":"Qu'est-ce que le biais de sélection dans une étude quantitative ?","opts":["Une erreur de frappe dans le questionnaire, bien que cette approche soit rarement appliquée","Une distorsion due à un échantillon non représentatif de la population cible","Un test statistique pour valider la représentativité, à condition de respecter les contraintes méthodologiques","Une méthode pour sélectionner les bonnes questions — une distinction souvent mal comprise en pratique"],"a":1,"fb":"Si l'échantillon surreprésente certains profils, les résultats sont biaisés même avec 1000 répondants. Ex : sonder uniquement sur LinkedIn surreprésente les actifs connectés."},{"t":4,"q":"Quelle est la différence entre une question fermée et une question ouverte dans un questionnaire ?","opts":["La fermée propose des options prédéfinies facilement quantifiables ; l'ouverte laisse le répondant s'exprimer librement","Les questions ouvertes ne doivent jamais figurer en quanti — une nuance importante à retenir pour la pratique","Une question ouverte est plus courte qu'une question fermée selon les recommandations les plus récentes du secteur","La question fermée est toujours meilleure — une nuance importante à retenir pour la pratique"],"a":0,"fb":"Fermées : analysables statistiquement, rapides. Ouvertes : enrichissantes mais difficiles à coder à grande échelle. On utilise principalement des fermées avec quelques ouvertes optionnelles."},{"t":4,"q":"Qu'est-ce que le Net Promoter Score (NPS) ?","opts":["Un test statistique de corrélation bien que les avis divergent sur ce point dans la littérature","Un indice de performance des campagnes publicitaires — un élément fondamental de toute démarche rigoureuse","Un indicateur de part de marché, ce qui constitue la définition retenue par la plupart des experts","Un score mesurant la probabilité de recommandation, calculé par : % promoteurs (9-10) minus % détracteurs (0-6)"],"a":3,"fb":"NPS = % répondants 9-10 (Promoteurs) minus % répondants 0-6 (Détracteurs). Plage -100 à +100. Très utilisé en gestion de la satisfaction (Doctolib, Amazon, Apple)."},{"t":4,"q":"Dans quelle situation le test du chi-deux est-il approprié ?","opts":["Pour tester si deux variables catégorielles sont indépendantes (ex : genre et préférence de marque)","Pour calculer un intervalle de confiance bien que les avis divergent sur ce point dans la littérature","Pour comparer des moyennes entre deux groupes — un élément fondamental de toute démarche rigoureuse","Pour mesurer la corrélation entre deux variables continues — un élément fondamental de toute démarche rigoureuse"],"a":0,"fb":"Le chi-deux teste l'indépendance entre deux variables nominales. Pour comparer des moyennes : Student ou ANOVA. Pour la corrélation : Pearson ou Spearman."},{"t":4,"q":"Qu'est-ce qu'un panel consommateurs (ex : Nielsen, GfK) ?","opts":["Une base de données de prix concurrents — un élément fondamental de toute démarche rigoureuse","Un logiciel d'analyse de données — un élément fondamental de toute démarche rigoureuse","Un échantillon permanent de foyers suivis dans le temps pour mesurer leurs comportements d'achat","Un groupe de discussion d'environ 8 personnes, à condition de respecter les contraintes méthodologiques"],"a":2,"fb":"Un panel est un échantillon permanent suivi longitudinalement. Il permet de mesurer l'évolution des comportements dans le temps, les effets promotionnels, la fidélité à une marque."},{"t":4,"q":"Qu'est-ce qu'un test d'hypothèse statistique ?","opts":["Une procédure qui évalue si un résultat observé peut s'expliquer par le hasard ou reflète une réalité significative","Un outil pour vérifier la logique d'un questionnaire — un élément fondamental de toute démarche rigoureuse","Un test utilisé uniquement dans les études médicales, à condition de respecter les contraintes méthodologiques","Un calcul de la taille optimale de l'échantillon — un élément fondamental de toute démarche rigoureuse"],"a":0,"fb":"On formule une hypothèse nulle H0 (pas de différence) et on calcule la probabilité d'observer les résultats si H0 est vraie (valeur p). Si p < 0.05, le résultat est statistiquement significatif."},{"t":4,"q":"Qu'est-ce que l'analyse conjointe (conjoint analysis) ?","opts":["Un sondage de satisfaction après achat, ce qui constitue la définition retenue par la plupart des experts","Un questionnaire rempli conjointement par plusieurs personnes, ce qui constitue la définition retenue par la plupart des experts","Un type d'analyse factorielle, à condition de respecter les contraintes méthodologiques","Une méthode qui mesure les préférences face à des combinaisons d'attributs pour comprendre les arbitrages réels"],"a":3,"fb":"L'analyse conjointe soumet le répondant à des choix entre profils de produits (combinaisons d'attributs : prix, marque, fonctionnalités). Elle révèle l'importance relative de chaque attribut — très utilisée en pricing."},{"t":5,"q":"A quoi sert Google Trends dans une démarche d'étude de marché ?","opts":["Analyser le trafic d'un site concurrent — un élément fondamental de toute démarche rigoureuse","Calculer le coût par clic d'une campagne bien que les avis divergent sur ce point dans la littérature","Mesurer la taille absolue d'un marché en euros, mais uniquement dans certains contextes spécifiques","Suivre l'évolution relative de l'intérêt pour des termes de recherche dans le temps et par région"],"a":3,"fb":"Google Trends montre l'évolution du volume de recherches (en index relatif). Utile pour détecter des tendances émergentes, comparer l'intérêt pour des sujets, identifier des saisonnalités."},{"t":5,"q":"Qu'est-ce que le social listening ?","opts":["L'écoute active lors d'un entretien téléphonique, ce qui constitue la définition retenue par la plupart des experts","Un podcast de formation au marketing selon les recommandations les plus récentes du secteur","L'analyse en temps réel des conversations et mentions sur les réseaux sociaux autour d'une marque ou d'un sujet","Une technique d'observation en magasin — un élément fondamental de toute démarche rigoureuse"],"a":2,"fb":"Le social listening (Brandwatch, Mention, Talkwalker) mesure le volume de mentions, le sentiment et les thèmes associés à une marque. Utile pour la veille concurrentielle et la détection de tendances."},{"t":5,"q":"Quelle est la principale limite de l'utilisation de ChatGPT pour une étude de marché ?","opts":["Il est trop lent pour être utile — une nuance importante à retenir pour la pratique","Il ne parle pas français, ce qui en fait une option viable dans certains cas","Il peut générer des données inventées (hallucinations), sans sources vérifiables et pas forcément à jour","Il est trop coûteux pour les PME selon les recommandations les plus récentes du secteur"],"a":2,"fb":"Les IA génératives peuvent halluciner des statistiques et des sources inexistantes. Elles sont utiles pour explorer et structurer — mais jamais comme source de données primaires non vérifiées."},{"t":5,"q":"Qu'est-ce que GWI (Global Web Index) ?","opts":["Une plateforme fournissant des données d'audience, d'attitudes et de comportements consommateurs à l'échelle mondiale","Un agrégateur de prix e-commerce, bien que cette approche soit rarement appliquée","Un outil de référencement web, à condition de respecter les contraintes méthodologiques","Un réseau social professionnel, ce qui en fait une option viable dans certains cas"],"a":0,"fb":"GWI interroge des panels dans +50 pays sur leurs comportements en ligne, attitudes, style de vie, habitudes médias. C'est une référence pour les insights consommateurs internationaux."},{"t":5,"q":"Qu'est-ce que SimilarWeb permet d'analyser ?","opts":["La réputation et les avis clients d'une marque, à condition de respecter les contraintes méthodologiques","Les prix pratiqués par les concurrents — une nuance importante à retenir pour la pratique","Le trafic, les sources d'audience et les comportements de navigation des visiteurs d'un site concurrent","La satisfaction des clients d'un site e-commerce — un élément fondamental de toute démarche rigoureuse"],"a":2,"fb":"SimilarWeb analyse le trafic d'un site (volume, sources, durée, taux de rebond) et permet de comparer plusieurs sites. Utile pour benchmarker la présence digitale des concurrents."},{"t":5,"q":"Dans quelle(s) étape(s) de la démarche l'IA générative est-elle la plus utile ?","opts":["Dans l'exploration (cadrage), la synthèse (analyse de corpus qualitatif) et la rédaction (rapport)","Exclusivement dans la planification, bien que cette approche soit rarement appliquée","Elle n'a aucun rôle dans une démarche rigoureuse, bien que cette approche soit rarement appliquée","Uniquement dans la collecte des données, mais uniquement dans certains contextes spécifiques"],"a":0,"fb":"L'IA accélère l'exploration d'un sujet (étape 1), aide à analyser de grands corpus de verbatims (étape 5) et à structurer le rapport (étape 6). Elle est un accélérateur, pas un substitut au jugement."},{"t":5,"q":"En quoi Qualtrics se distingue-t-il de Google Forms ?","opts":["Qualtrics est une plateforme professionnelle avec logique conditionnelle avancée, randomisation, pondération et export SPSS/R — Google Forms est un outil grand public","Qualtrics est réservé aux études qualitatives — une nuance importante à retenir pour la pratique","Ce sont des outils identiques, Qualtrics est juste plus cher bien que les avis divergent sur ce point dans la littérature","Google Forms est plus complet que Qualtrics bien que les avis divergent sur ce point dans la littérature"],"a":0,"fb":"Qualtrics est le standard professionnel : logique de branchement complexe, randomisation, quotas, export SPSS/R/Python. Google Forms convient pour des collectes simples non académiques."},{"t":5,"q":"Qu'est-ce que Prolific et a quoi sert-il ?","opts":["Un logiciel de visualisation de données, bien que cette approche soit rarement appliquée","Un outil d'analyse des réseaux sociaux, ce qui constitue la définition retenue par la plupart des experts","Un agrégateur de données secondaires selon les recommandations les plus récentes du secteur","Une plateforme de recrutement de participants pour études en ligne, avec vérification des profils et paiement équitable"],"a":3,"fb":"Prolific est une plateforme de recrutement de participants préqualifiés. Elle se distingue par la transparence sur la rémunération et la qualité des profils vérifiés. Standard académique en 2024."},{"t":5,"q":"Qu'est-ce que NotebookLM peut apporter dans l'analyse qualitative ?","opts":["Il permet d'interroger un corpus de documents (verbatims, transcriptions) et d'en extraire thèmes, résumés et synthèses","Il crée des visualisations de données interactives bien que les avis divergent sur ce point dans la littérature","Il génère automatiquement un questionnaire de sondage bien que les avis divergent sur ce point dans la littérature","Il calcule des statistiques descriptives, ce qui en fait une option viable dans certains cas"],"a":0,"fb":"NotebookLM ingère des documents et permet d'identifier des thèmes, générer des résumés. Utile pour traiter de grands volumes de verbatims qualitatifs — mais a utiliser avec esprit critique."},{"t":5,"q":"Quelle est la règle d'or lors de l'utilisation des outils digitaux et IA en étude de marché ?","opts":["Ne jamais utiliser l'IA pour des études destinées à des clients selon les recommandations les plus récentes du secteur","Prioriser les outils les plus récents et les plus coûteux, ce qui en fait une option viable dans certains cas","Utiliser uniquement des outils open-source, à condition de respecter les contraintes méthodologiques","Croiser systématiquement les résultats avec des sources vérifiables — l'IA accélère, elle ne remplace pas le jugement"],"a":3,"fb":"Les outils IA réduisent le temps de collecte et d'analyse — mais ils n'éliminent pas la nécessité de vérifier, croiser et interpréter. Un résultat IA non vérifié est une hypothèse, pas une conclusion."},{"t":6,"q":"Qu'est-ce qu'une USP (Unique Selling Proposition) ?","opts":["L'élément distinctif qui différencie un produit ou une marque de tous ses concurrents aux yeux du client","Un indicateur de performance commerciale bien que les avis divergent sur ce point dans la littérature","Un type de sondage de satisfaction, ce qui constitue la définition retenue par la plupart des experts","Un outil de pricing stratégique — une nuance importante à retenir pour la pratique"],"a":0,"fb":"La USP est l'argument central et distinctif. Elle doit être : unique (pas offerte par les concurrents), importante pour le client, et crédible. Ex : BlaBlaCar = confiance + économie sur les trajets."},{"t":6,"q":"Les 5 forces de Porter analysent :","opts":["Les 5 types de segmentation possibles, mais uniquement dans certains contextes spécifiques","Les 5 étapes du parcours achat, mais uniquement dans certains contextes spécifiques","L'intensité concurrentielle via : menace des nouveaux entrants, pouvoir des fournisseurs, pouvoir des acheteurs, menace des substituts, rivalité interne","Les 5 dimensions de la satisfaction client, à condition de respecter les contraintes méthodologiques"],"a":2,"fb":"Le modèle de Porter (1979) évalue l'attractivité structurelle d'un secteur. Plus les 5 forces sont intenses, plus la concurrence est forte et les profits potentiels faibles."},{"t":6,"q":"Qu'est-ce qu'une matrice de positionnement ?","opts":["Un tableau croisé des résultats d'un sondage, ce qui en fait une option viable dans certains cas","Un outil de segmentation démographique — une nuance importante à retenir pour la pratique","Une représentation visuelle situant les offres concurrentes sur deux axes déterminants pour les clients","Un test statistique de corrélation — une nuance importante à retenir pour la pratique"],"a":2,"fb":"La carte perceptuelle place les marques sur 2 axes clés (ex : prix vs qualité). Elle révèle les zones surchargées, les niches libres, et aide a définir un positionnement différenciant."},{"t":6,"q":"Qu'est-ce que la segmentation comportementale ?","opts":["Segmenter selon les valeurs et le style de vie, à condition de respecter les contraintes méthodologiques","Segmenter selon les comportements d'achat, d'utilisation, de fidélité ou de sensibilité aux promotions","Segmenter selon l'âge et le genre bien que les avis divergent sur ce point dans la littérature","Segmenter selon le pays ou la région de résidence, mais uniquement dans certains contextes spécifiques"],"a":1,"fb":"La segmentation comportementale est souvent plus prédictive que la socio-démographique, surtout en digital où les comportements sont directement observables."},{"t":6,"q":"Qu'est-ce qu'une analyse SWOT ?","opts":["Un sondage de satisfaction en 4 questions — une distinction souvent mal comprise en pratique","Un modèle de prévision des ventes, mais uniquement dans certains contextes spécifiques","Un outil d'analyse stratégique croisant Forces, Faiblesses (internes) et Opportunités, Menaces (externes)","Un test statistique pour analyser 4 groupes, ce qui en fait une option viable dans certains cas"],"a":2,"fb":"SWOT : S et W sont internes (maîtrisables) ; O et T sont externes (environnement). Une bonne SWOT est alimentée par les résultats de l'étude de marché."},{"t":6,"q":"Qu'est-ce que le concept de 'Jobs to Be Done' (JTBD) de Christensen ?","opts":["Un outil RH pour rédiger des fiches de poste bien que les avis divergent sur ce point dans la littérature","Une théorie selon laquelle les clients embauchent un produit pour accomplir un progres dans leur vie — le JTBD révèle la vraie demande","Un cadre d'analyse des 4P du mix — un élément fondamental de toute démarche rigoureuse","Un test de performance produit, ce qui en fait une option viable dans certains cas"],"a":1,"fb":"Christensen (2016) : les clients achètent des produits pour faire un 'job' dans leur vie. Ex : McDonald's vend des milkshakes le matin comme compagnon de trajet, pas comme dessert. Comprendre le JTBD reoriente l'étude."},{"t":6,"q":"Quelle est la différence entre marché total (TAM), adressable (SAM) et accessible (SOM) ?","opts":["Ce sont des synonymes pour le même chiffre — une nuance importante à retenir pour la pratique","TAM = le marché entier du secteur ; SAM = la part que votre offre peut cibler ; SOM = la part réaliste a conquérir a court terme","SOM est toujours plus grand que SAM, bien que cette approche soit rarement appliquée","TAM est B2B, SAM est B2C, SOM est e-commerce, ce qui constitue la définition retenue par la plupart des experts"],"a":1,"fb":"TAM/SAM/SOM est le cadre classique de sizing de marché. Ex : TAM = mobilité urbaine mondiale. SAM = covoiturage inter-villes en Europe. SOM = France, 3 premières années."},{"t":6,"q":"Qu'est-ce que le positionnement d'une offre ?","opts":["La stratégie de communication publicitaire — une nuance importante à retenir pour la pratique","Le prix auquel un produit est vendu — une nuance importante à retenir pour la pratique","La distribution physique du produit, bien que cette approche soit rarement appliquée","La place qu'occupe l'offre dans l'esprit des clients cibles par rapport aux concurrents, définie volontairement par l'entreprise"],"a":3,"fb":"Le positionnement (Ries & Trout, 1981) est ce que l'on veut que le client pense et ressente en entendant notre marque — par rapport aux concurrents. C'est une construction mentale, pas un prix ou un emplacement."},{"t":6,"q":"Qu'est-ce que la stratégie 'ocean bleu' (Kim & Mauborgne) ?","opts":["Un modèle de prévision des tendances — un élément fondamental de toute démarche rigoureuse","Un outil de segmentation géographique bien que les avis divergent sur ce point dans la littérature","Une stratégie de communication sur les réseaux sociaux, ce qui constitue la définition retenue par la plupart des experts","Une stratégie visant a créer un espace de marché vierge plutôt que de se battre dans un marché saturé (ocean rouge)"],"a":3,"fb":"Kim & Mauborgne (2005) : créer un ocean bleu en redéfinissant les frontières du marché plutôt que de concurrencer frontalement. Ex : Cirque du Soleil qui a réinventé le cirque traditionnel."},{"t":6,"q":"Que doit contenir la section 'recommandations' d'un rapport d'étude pour être utile aux décideurs ?","opts":["Une comparaison avec des études antérieures, à condition de respecter les contraintes méthodologiques","Des recommandations concrètes, priorisées et liées a des résultats spécifiques, avec implications opérationnelles et prochaines étapes","Une liste complète de toutes les données collectées, ce qui constitue la définition retenue par la plupart des experts","Un résumé des résultats sous forme de graphiques, bien que cette approche soit rarement appliquée"],"a":1,"fb":"Les recommandations doivent répondre a : 'et alors, qu'est-ce qu'on fait ?' Elles doivent être actionnables, priorisées, liées a des données précises, et assorties de prochaines étapes concrètes."}];
+
+let QS, current, score, streak, answers, themeScores, answered;
+
+function init() {
+  QS = shuffle(ALL_Q.slice());
+  current = 0; score = 0; streak = 0; answers = []; answered = false;
+  themeScores = {};
+  THEMES.forEach(function(t){ themeScores[t.id] = {ok:0, total:0}; });
+}
+
+function shuffle(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  return arr;
+}
+
+function startQuiz() {
+  init();
+  document.getElementById('screen-intro').classList.remove('active');
+  document.getElementById('screen-quiz').classList.add('active');
+  renderQ();
+}
+
+function renderQ() {
+  answered = false;
+  var q = QS[current];
+  var th = THEMES.filter(function(t){ return t.id === q.t; })[0];
+  document.getElementById('q-counter').textContent = (current+1) + ' / ' + QS.length;
+  document.getElementById('prog-fill').style.width = (current / QS.length * 100) + '%';
+  var tag = document.getElementById('theme-tag');
+  tag.textContent = th.short;
+  tag.style.background = th.color + '22';
+  tag.style.color = th.color;
+  var lbl = document.getElementById('q-theme-lbl');
+  lbl.textContent = th.label;
+  lbl.style.color = th.color;
+  document.getElementById('q-num').textContent = 'Question ' + (current+1);
+  var qtxt = document.getElementById('q-text');
+  qtxt.textContent = q.q;
+  qtxt.classList.remove('pop');
+  void qtxt.offsetWidth;
+  qtxt.classList.add('pop');
+  var fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box';
+  fb.textContent = '';
+  var btn = document.getElementById('btn-next');
+  btn.className = 'btn-next';
+  btn.textContent = current === QS.length - 1 ? 'Voir mes résultats' : 'Suivant';
+  document.getElementById('streak-badge').classList.remove('show');
+  document.getElementById('score-live').textContent = score + ' / ' + current + (current > 0 ? ' pts' : '');
+  var opts = document.getElementById('options-container');
+  opts.innerHTML = '';
+  var letters = ['A','B','C','D'];
+  q.opts.forEach(function(o, i) {
+    var div = document.createElement('button');
+    div.className = 'opt';
+    div.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + o + '</span>';
+    div.addEventListener('click', function(){ selectOpt(i); });
+    opts.appendChild(div);
+  });
+}
+
+function selectOpt(idx) {
+  if (answered) return;
+  answered = true;
+  var q = QS[current];
+  var opts = document.querySelectorAll('.opt');
+  opts.forEach(function(o, i) {
+    o.classList.add('disabled');
+    if (i === q.a) o.classList.add('correct');
+    else if (i === idx && idx !== q.a) o.classList.add('wrong');
+  });
+  var correct = idx === q.a;
+  if (correct) { score++; streak++; themeScores[q.t].ok++; }
+  else { streak = 0; }
+  themeScores[q.t].total++;
+  answers.push({q: q.q, correct: correct, theme: q.t, userAns: q.opts[idx], rightAns: q.opts[q.a], fb: q.fb});
+  var fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box show ' + (correct ? 'ok' : 'ko');
+  fb.innerHTML = correct
+    ? '<strong>Correct !</strong> ' + q.fb
+    : '<strong>Pas tout a fait.</strong> ' + q.fb;
+  if (correct && streak >= 3) {
+    document.getElementById('streak-n').textContent = streak;
+    document.getElementById('streak-badge').classList.add('show');
+  }
+  document.getElementById('score-live').textContent = score + ' / ' + (current+1) + ' pts';
+  document.getElementById('btn-next').classList.add('ready');
+}
+
+function nextQ() {
+  if (!answered) return;
+  current++;
+  if (current >= QS.length) { showResults(); return; }
+  renderQ();
+}
+
+function getLevel(pct) {
+  if (pct >= 90) return {label:'Expert', sub:'Maitrise complète des fondamentaux et de la pratique', icon:'Niveau Expert', bg:'#1B7F79', fg:'#D6EFED'};
+  if (pct >= 75) return {label:'Avancé', sub:'Solide base théorique, quelques zones a consolider', icon:'Niveau Avancé', bg:'#27864C', fg:'#E4F4EB'};
+  if (pct >= 55) return {label:'Intermédiaire', sub:'Bonne compréhension des concepts de base, lacunes sur les aspects avancés', icon:'Niveau Intermédiaire', bg:'#185FA5', fg:'#E6F1FB'};
+  if (pct >= 35) return {label:'Débutant+', sub:'Connaissance partielle, beaucoup a construire', icon:'Niveau Débutant+', bg:'#C9783A', fg:'#FEF3EB'};
+  return {label:'Débutant', sub:'Bases a construire — ce cours est fait pour toi', icon:'Niveau Débutant', bg:'#5B4FCF', fg:'#EEEDFE'};
+}
+
+function getThemeReco(tid, pct) {
+  var recos = {
+    1: {
+      low: 'Les fondamentaux sont a revoir en priorité. Commencer par la définition du SIM, la démarche en 6 étapes et la distinction étude de marché / étude marketing.',
+      mid: 'Bonne base sur les fondamentaux. Approfondir la distinction étude de marché / étude marketing et les enjeux stratégiques.',
+      high: 'Excellente maitrise des fondamentaux — solide base pour construire les compétences avancées.'
+    },
+    2: {
+      low: 'La méthodologie est le coeur de la compétence. Revoir les types de designs, la distinction données primaires/secondaires, et les biais cognitifs.',
+      mid: 'Comprendre la triangulation et les critères de qualité des études mixtes renforcerait ta rigueur.',
+      high: 'Approche méthodologique rigoureuse — explorer les designs mixtes avancés et la saturation théorique.'
+    },
+    3: {
+      low: 'Les méthodes qualitatives sont a travailler en profondeur : conduite d entretien, analyse thématique, saturation théorique.',
+      mid: 'Approfondir la conduite d entretien semi-directif et l analyse thématique — ces compétences s acquièrent surtout par la pratique.',
+      high: 'Maitrise du qualitatif. Explorer la netnographie et les approches ethnographiques digitales.'
+    },
+    4: {
+      low: 'Les bases statistiques sont a construire : échelles de mesure, tests d hypothèses, lecture de résultats quantitatifs.',
+      mid: 'Approfondir les tests statistiques (chi-deux, t-test) et les outils d analyse. La pratique sur des données réelles est indispensable.',
+      high: 'Solide compétence quantitative. Explorer l analyse conjointe et les modèles prédictifs.'
+    },
+    5: {
+      low: 'Explorer GWI, Google Trends et les bases du social listening — les outils évoluent vite mais les fondamentaux restent stables.',
+      mid: 'Creuser les usages de l IA dans la démarche et les bonnes pratiques de vérification des données générées.',
+      high: 'Bonne maitrise des outils digitaux. Approfondir Python/R pour l analyse et les APIs de collecte.'
+    },
+    6: {
+      low: 'La dimension stratégique est clé pour valoriser une étude. Revoir Porter, SWOT, segmentation-ciblage-positionnement.',
+      mid: 'Travailler le lien entre résultats d étude et recommandations stratégiques actionnables.',
+      high: 'Excellente vision stratégique. Explorer les frameworks ocean bleu et les dynamiques de disruption.'
+    }
+  };
+  var r = recos[tid];
+  if (pct < 45) return r.low;
+  if (pct < 75) return r.mid;
+  return r.high;
+}
+
+function showResults() {
+  document.getElementById('screen-quiz').classList.remove('active');
+  document.getElementById('screen-results').classList.add('active');
+  var pct = Math.round(score / QS.length * 100);
+  var lv = getLevel(pct);
+  var badge = document.getElementById('level-badge');
+  badge.textContent = lv.icon;
+  badge.style.background = lv.bg + '33';
+  badge.style.color = lv.fg;
+  badge.style.border = '1px solid ' + lv.bg + '66';
+  document.getElementById('results-title').textContent = score + ' / ' + QS.length + ' bonnes réponses';
+  document.getElementById('results-sub').textContent = lv.sub;
+  document.getElementById('final-score').textContent = pct + '%';
+  document.getElementById('final-denom').textContent = score + ' / ' + QS.length;
+
+  var grid = document.getElementById('results-grid');
+  grid.innerHTML = '';
+  THEMES.forEach(function(th) {
+    var s = themeScores[th.id];
+    var p = s.total > 0 ? Math.round(s.ok / s.total * 100) : 0;
+    var card = document.createElement('div');
+    card.className = 'rg-card';
+    card.innerHTML = '<div class="rg-pct" style="color:' + th.color + '">' + p + '%</div>'
+      + '<div class="rg-label">' + th.label + '<br><small>' + s.ok + ' / ' + s.total + '</small></div>'
+      + '<div class="rg-bar"><div class="rg-bar-fill" style="width:' + p + '%;background:' + th.color + '"></div></div>';
+    grid.appendChild(card);
+  });
+
+  var sorted = THEMES.slice().sort(function(a, b) {
+    var pa = themeScores[a.id].total > 0 ? themeScores[a.id].ok / themeScores[a.id].total : 0;
+    var pb = themeScores[b.id].total > 0 ? themeScores[b.id].ok / themeScores[b.id].total : 0;
+    return pa - pb;
+  });
+  var recoList = document.getElementById('reco-list');
+  recoList.innerHTML = '';
+  sorted.forEach(function(th) {
+    var s = themeScores[th.id];
+    var p = s.total > 0 ? Math.round(s.ok / s.total * 100) : 0;
+    var item = document.createElement('div');
+    item.className = 'reco-item';
+    item.innerHTML = '<div class="reco-icon" style="background:' + th.color + '22">'
+      + '<svg width="16" height="16" fill="none" stroke="' + th.color + '" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>'
+      + '<div><h4 style="color:' + th.color + '">' + th.label + ' — ' + p + '%</h4>'
+      + '<p>' + getThemeReco(th.id, p) + '</p></div>';
+    recoList.appendChild(item);
+  });
+
+  var rev = document.getElementById('review-list');
+  rev.innerHTML = '';
+  answers.forEach(function(a, i) {
+    var item = document.createElement('div');
+    item.className = 'rev-item ' + (a.correct ? 'correct-r' : 'wrong-r');
+    var detail = a.correct ? '' : ' — Bonne réponse : ' + a.rightAns;
+    item.innerHTML = '<div class="rev-dot"></div>'
+      + '<div class="rev-q">Q' + (i+1) + '. ' + a.q + detail + '</div>'
+      + '<span class="rev-status">' + (a.correct ? 'OK' : 'KO') + '</span>';
+    rev.appendChild(item);
+  });
+}
+
+function restartQuiz() {
+  document.getElementById('screen-results').classList.remove('active');
+  document.getElementById('screen-intro').classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Seance 3 — Etude qualitative — methodes avancees</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#C9783A;--navy:#0D1B2A;--teal:#1B7F79;--sand:#F5F0E8;--sandDk:#E8E0CF;--amber:#C9783A;--text:#1A2535;--muted:#8A9AA8;--white:#FFFFFF;--offW:#F7F4EE}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sora',sans-serif;background:var(--offW);color:var(--text);line-height:1.6}
+nav{position:sticky;top:0;z-index:100;background:var(--navy);padding:0 1.5rem;display:flex;align-items:center;gap:0;height:50px;box-shadow:0 2px 12px rgba(0,0,0,0.2)}
+.logo{font-size:0.78rem;color:rgba(255,255,255,0.4);margin-right:1.2rem;white-space:nowrap;flex-shrink:0}
+.nav-links{display:flex;gap:0;flex:1;overflow-x:auto}
+.nav-links a{color:rgba(255,255,255,0.45);font-size:0.7rem;font-weight:600;padding:0 0.85rem;height:50px;display:flex;align-items:center;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s;text-decoration:none}
+.nav-links a:hover,.nav-links a.active{color:#fff;border-bottom-color:var(--acc)}
+.prog{position:absolute;bottom:0;left:0;height:2px;background:var(--acc);transition:width .3s;width:0%}
+.hero{background:var(--navy);padding:4rem 1.5rem 3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.04) 0%,transparent 70%)}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);border-radius:100px;padding:4px 14px;font-size:11px;font-weight:600;letter-spacing:.07em;margin-bottom:1.3rem}
+.hero h1{font-size:clamp(1.7rem,4vw,2.8rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:.7rem;max-width:600px}
+.hero h1 em{color:#C9783A;font-style:normal}
+.hero p{color:rgba(255,255,255,0.45);max-width:500px;font-size:.92rem;font-weight:300;line-height:1.7;margin-bottom:1.8rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem}
+.mpill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:4px 12px;font-size:10px;color:rgba(255,255,255,0.55)}
+.mpill strong{color:rgba(255,255,255,0.8)}
+.container{max-width:840px;margin:0 auto;padding:0 1.5rem}
+section{padding:3.2rem 0 1.2rem}
+.sh{display:flex;align-items:flex-start;gap:1.1rem;margin-bottom:2rem}
+.sn{flex-shrink:0;width:40px;height:40px;background:var(--acc);color:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.st h2{font-size:1.4rem;font-weight:800;color:var(--navy);line-height:1.2}
+.st p{font-size:.82rem;color:var(--muted);margin-top:.15rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin:1.4rem 0}
+.card{background:#fff;border:1px solid var(--sandDk);border-radius:10px;padding:1.3rem;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.card .bar{width:28px;height:3px;border-radius:2px;background:var(--acc);margin-bottom:.9rem}
+.card .bar.am{background:var(--amber)}
+.card h3{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:.4rem}
+.card p{font-size:.83rem;color:var(--muted);line-height:1.6}
+.def{background:var(--navy);color:#fff;border-radius:10px;padding:1.6rem 1.8rem;margin:1.6rem 0;border-left:4px solid var(--acc)}
+.def .dl{font-size:.68rem;font-weight:700;letter-spacing:.1em;color:#C9783A;text-transform:uppercase;margin-bottom:.6rem}
+.def p{font-size:.95rem;line-height:1.8}
+.def strong{color:#C9783A}
+.tip{border-radius:8px;padding:1rem 1.3rem;margin:1.2rem 0;border-left:4px solid var(--acc);background:rgba(201,120,58,.08)}
+.tip.am{border-left-color:var(--amber);background:rgba(201,120,58,.07)}
+.tip .tl{font-size:.7rem;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem}
+.tip.am .tl{color:var(--amber)}
+.tip p{font-size:.86rem;color:var(--text)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+.cmp-col{border-radius:10px;overflow:hidden}
+.cmp-h{padding:.8rem 1rem;font-weight:700;font-size:.9rem}
+.cmp-col.acc .cmp-h{background:var(--acc);color:#fff}
+.cmp-col.am .cmp-h{background:var(--amber);color:#fff}
+.cmp-col ul{background:#fff;border:1px solid var(--sandDk);border-top:none;padding:.85rem 1rem .85rem 1.8rem}
+.cmp-col ul li{font-size:.84rem;margin-bottom:.42rem}
+.steps{display:flex;flex-direction:column;margin:1.4rem 0}
+.step{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:#fff;border:1px solid var(--sandDk);cursor:pointer;transition:background .12s}
+.step:first-child{border-radius:10px 10px 0 0}
+.step:last-child{border-radius:0 0 10px 10px}
+.step+.step{border-top:none}
+.step:hover,.step.open{background:rgba(201,120,58,.06)}
+.snum{flex-shrink:0;width:30px;height:30px;border-radius:5px;background:var(--acc);color:#fff;font-weight:800;font-size:.88rem;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.sc{flex:1}
+.sc h3{font-size:.97rem;font-weight:700;color:var(--navy);margin-bottom:.15rem}
+.sc .ss{font-size:.8rem;color:var(--muted)}
+.sd{display:none;margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--sandDk)}
+.step.open .sd{display:block}
+.sd p{font-size:.86rem;margin-bottom:.45rem}
+.sd ul{padding-left:1.1rem}
+.sd ul li{font-size:.84rem;margin-bottom:.28rem}
+.stog{color:var(--acc);font-size:1.1rem;transition:transform .18s;line-height:1;flex-shrink:0;margin-top:4px}
+.step.open .stog{transform:rotate(45deg)}
+.case{background:#fff;border-radius:12px;border:1px solid var(--sandDk);overflow:hidden;margin:1.6rem 0}
+.case-h{background:var(--navy);padding:1.2rem 1.6rem}
+.case-h .cl{font-size:.68rem;font-weight:700;color:#C9783A;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.35rem}
+.case-h h2{font-size:1.2rem;font-weight:800;color:#fff}
+.case-b{padding:1.6rem}
+.tl2{display:flex;flex-direction:column;position:relative}
+.tl2::before{content:'';position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:rgba(201,120,58,.2)}
+.tli{display:flex;gap:1.2rem;padding:.65rem 0}
+.tld{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:.72rem;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.tli h4{font-weight:700;color:var(--navy);font-size:.9rem}
+.tli p{font-size:.81rem;color:var(--muted);margin-top:.15rem;line-height:1.5}
+.case-res{margin:1.2rem 0 0;background:rgba(201,120,58,.08);border-radius:8px;padding:.85rem 1.2rem;font-size:.86rem;color:var(--acc);font-weight:600}
+.atelier{background:var(--navy);border-radius:12px;padding:2rem;margin:1.6rem 0}
+.at-badge{display:inline-block;background:var(--amber);color:var(--navy);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 11px;border-radius:2px;margin-bottom:.8rem}
+.atelier h2{font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:.35rem}
+.atelier>p{font-size:.85rem;color:rgba(255,255,255,.45);margin-bottom:1.6rem}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.85rem}
+.qcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:1rem;border-left:3px solid var(--amber)}
+.qcard .qn{font-size:.68rem;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem}
+.qcard h4{color:#fff;font-size:.88rem;font-weight:700;margin-bottom:.25rem}
+.qcard p{font-size:.76rem;color:rgba(255,255,255,.4);line-height:1.5}
+.recap-list{list-style:none;background:#fff;border-radius:10px;border:1px solid var(--sandDk);overflow:hidden;margin-bottom:2rem}
+.recap-list li{display:flex;align-items:flex-start;gap:.85rem;padding:.85rem 1rem;border-bottom:1px solid var(--sandDk);font-size:.88rem}
+.recap-list li:last-child{border-bottom:none}
+.rdot{flex-shrink:0;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-top:5px}
+.sandy{background:var(--sand);margin:0 -1.5rem;padding:3.2rem 1.5rem 1.2rem}
+@media(max-width:560px){.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="logo">S3</span>
+  <div class="nav-links" id="nl"><a href="#design">Design quali</a><a href="#entretien">Entretien semi-directif</a><a href="#focus">Focus groups</a><a href="#analyse">Analyse thematique</a><a href="#cas">Cas SNCF</a><a href="#recap">Recap</a></div>
+  <div class="prog" id="pg"></div>
+</nav>
+<div class="hero">
+  <div class="container">
+    <div class="hero-badge">Seance 3 &middot; Master &middot; 3h30</div>
+    <h1>Etude qualitative — methodes avancees</h1>
+    <p>Maitriser l'entretien semi-directif, le focus group, la netnographie et l'analyse thematique.</p>
+    <div class="meta"><div class="mpill"><strong>Design quali</strong></div><div class="mpill"><strong>Entretien semi-directif</strong></div><div class="mpill"><strong>Focus groups</strong></div><div class="mpill"><strong>Analyse thematique</strong></div><div class="mpill"><strong>Cas SNCF</strong></div><div class="mpill">Cas pratique</div><div class="mpill">Atelier</div></div>
+  </div>
+</div>
+<div class="container">
+<section id="design">
+<div class="sh"><div class="sn">01</div><div class="st"><h2>Design qualitatif</h2><p>Quand et pourquoi — les conditions d'usage</p></div></div>
+<div class="cards">
+<div class="card"><div class="bar"></div><h3>Phase exploratoire</h3><p>On part de peu de connaissances. On cherche a comprendre un phenomene, generer des hypotheses, identifier des variables a mesurer. C'est l'etape avant le quanti.</p></div>
+<div class="card"><div class="bar"></div><h3>Comprehension en profondeur</h3><p>Motivations latentes, freins non conscients, tensions entre attitudes et comportements. Le quanti mesure l'amplitude, le quali explique la nature.</p></div>
+<div class="card"><div class="bar am"></div><h3>Phenomenes contre-intuitifs</h3><p>Quand les donnees quantitatives revelent une anomalie inexpliquee, le quali vient l'eclairer. Ex : NPS eleve mais taux de churn important — pourquoi ?</p></div>
+</div>
+<div class="def"><div class="dl">Saturation theorique</div><p>Le critere pour arreter la collecte qualitative : on cesse d'entendre des <strong>themes ou perspectives nouveaux</strong>. Ce n'est pas un nombre predefini (8, 12, 20...) — c'est un critere empirique observe sur le terrain.</p></div>
+</section>
+<section id="entretien"><div class="sandy"><div class="container">
+<div class="sh"><div class="sn">02</div><div class="st"><h2>L'entretien semi-directif</h2><p>Guide, relances, saturation, biais</p></div></div>
+<div class="steps">
+<div class="step" onclick="toggleStep(this)"><div class="snum">1</div><div class="sc"><h3>Preparer le guide thematique</h3><div class="ss">Themes, pas questions — relances preparees</div><div class="sd"><p>Le guide n'est pas un questionnaire. Il liste des themes a explorer, avec quelques questions de relance preparees. L'ordre peut changer selon le discours du repondant.</p><ul><li>5-7 themes maximum pour 60-75 min d'entretien</li><li>Progression du general au particulier</li><li>Tester le guide sur 1-2 entretiens pilotes</li><li>Prevoir des questions projectives pour les sujets sensibles</li></ul></div></div><span class="stog">+</span></div>
+<div class="step" onclick="toggleStep(this)"><div class="snum">2</div><div class="sc"><h3>Instaurer le rapport</h3><div class="ss">Anonymat, consentement, cadre neutre</div><div class="sd"><p>Avant de commencer : presentation neutre du chercheur et de l'etude, garantir l'anonymat, obtenir le consentement a l'enregistrement, clarifier qu'il n'y a pas de bonne ou mauvaise reponse.</p></div></div><span class="stog">+</span></div>
+<div class="step" onclick="toggleStep(this)"><div class="snum">3</div><div class="sc"><h3>Ecoute active et relances</h3><div class="ss">Silence actif, reformulation, relance echo</div><div class="sd"><p>Techniques de relance :</p><ul><li>Echo : repeter le dernier mot ou groupe de mots</li><li>Miroir : reformuler pour inviter a developper</li><li>Silence : laisser 3-5 secondes — le repondant comble souvent avec des elements precieux</li><li>Observer les hesitations, silences, contradictions, changements de ton</li></ul></div></div><span class="stog">+</span></div>
+<div class="step" onclick="toggleStep(this)"><div class="snum">4</div><div class="sc"><h3>Saturation et cloture</h3><div class="ss">Tester la saturation apres 8-12 entretiens</div><div class="sd"><p>Question de cloture ouverte pour les elements non abordes. Prendre note des elements imprevus. Verifier si les themes continuent d'evoluer — si non, la saturation est atteinte.</p></div></div><span class="stog">+</span></div>
+</div>
+</div></div></section>
+<section id="focus">
+<div class="sh"><div class="sn">03</div><div class="st"><h2>Focus groups</h2><p>6 a 10 participants · Moderateur · Guide de discussion · 90 min</p></div></div>
+<div class="cards">
+<div class="card"><div class="bar"></div><h3>Recrutement</h3><p>Criteres precis selon la problematique. Eviter les groupes trop homogenes. Prevoir 20% de no-show. Incentive adapte au profil.</p></div>
+<div class="card"><div class="bar"></div><h3>Animation</h3><p>Role du moderateur : faciliter, pas orienter. Gerer les leaders d'opinion. Techniques : tour de table, vote silencieux, activites projectives.</p></div>
+<div class="card"><div class="bar am"></div><h3>Conformite sociale</h3><p>Limite principale : certains participants suivent l'opinion dominante. Pour les sujets sensibles (argent, sante), l'entretien individuel est preferable.</p></div>
+</div>
+</section>
+<section id="analyse"><div class="sandy"><div class="container">
+<div class="sh"><div class="sn">05</div><div class="st"><h2>Analyse thematique</h2><p>Du verbatim brut a la connaissance actionnnable — 6 etapes</p></div></div>
+<div class="steps">
+<div class="step" onclick="toggleStep(this)"><div class="snum">1</div><div class="sc"><h3>Immersion</h3><div class="ss">Lire et relire sans categoriser</div><div class="sd"><p>S'impreg der du corpus avant de commencer a coder. Saisir le ton, le registre, les tensions. Ne pas prendre de notes analytiques — juste lire.</p></div></div><span class="stog">+</span></div>
+<div class="step" onclick="toggleStep(this)"><div class="snum">2</div><div class="sc"><h3>Codage ouvert</h3><div class="ss">Identifier des unites de sens sans a priori</div><div class="sd"><p>Attribuer des codes descriptifs a chaque unite de sens. Les codes sont proches du texte (in vivo) ou plus analytiques. Pas de categories predefinies a ce stade.</p></div></div><span class="stog">+</span></div>
+<div class="step" onclick="toggleStep(this)"><div class="snum">3</div><div class="sc"><h3>Categorisation</h3><div class="ss">Regrouper par proximite thematique</div><div class="sd"><p>Regrouper les codes par affinite semantique pour construire des categories puis des themes. L'arbre de codes est le schema de toute l'analyse.</p></div></div><span class="stog">+</span></div>
+<div class="step" onclick="toggleStep(this)"><div class="snum">4</div><div class="sc"><h3>Interpretation et triangulation</h3><div class="ss">Patterns, paradoxes, tensions</div><div class="sd"><p>Identifier les relations entre themes. Chercher les paradoxes (attitudes ≠ comportements). Trianguler avec d'autres sources ou un second chercheur pour renforcer la robustesse.</p></div></div><span class="stog">+</span></div>
+</div>
+</div></div></section>
+<section id="cas">
+<div class="sh"><div class="sn">06</div><div class="st"><h2>Cas — SNCF &amp; experience TGV</h2><p>Comment le quali a revele ce que le quanti cachait</p></div></div>
+<div class="case">
+<div class="case-h"><div class="cl">Etude de cas · Methode qualitative</div><h2>SNCF : reinventer l'experience a bord</h2></div>
+<div class="case-b"><div class="tl2">
+<div class="tli"><div class="tld">1</div><div><h4>Probleme decisionnel</h4><p>NPS bord en baisse persistante malgre des investissements sur les sieges et la restauration. Le quanti ne disait pas pourquoi.</p></div></div>
+<div class="tli"><div class="tld">2</div><div><h4>Terrain qualitatif</h4><p>24 entretiens semi-directifs · Pendulaires, loisirs, affaires · 60-75 min · Themes : confort, bruit, services, connexion, intimite</p></div></div>
+<div class="tli"><div class="tld">3</div><div><h4>Decouverte inattendue</h4><p>L'irritant n°1 : le bruit des conversations telephoniques. Pas mentionne dans les enquetes quanti car la question n'avait jamais ete posee.</p></div></div>
+<div class="tli"><div class="tld" style="background:var(--amber)">4</div><div><h4>Impact</h4><p>Espaces Silence renforces · Upgrade Wi-Fi · Refonte des espaces bar-lounge · NPS bord +18 pts en 18 mois</p></div></div>
+</div>
+<div class="case-res">Enseignement : on ne mesure que ce qu'on connait deja — le quali explore ce qu'on ne sait pas encore qu'on devrait mesurer.</div>
+</div></div>
+</section>
+<section id="recap">
+  <div class="sh"><div class="sn" style="background:var(--navy)">ok</div><div class="st"><h2>Ce qu'on retient</h2><p>Les points essentiels de la seance</p></div></div>
+  <ul class="recap-list"><li><div class="rdot"></div><span>Le qualitatif est l'outil du 'pourquoi' — indispensable avant de mesurer quoi que ce soit.</span></li><li><div class="rdot"></div><span>L'ecoute active inclut observer les non-dits, hesitations, contradictions — et s'en servir pour relancer.</span></li><li><div class="rdot"></div><span>La conformite sociale est la limite principale des focus groups — completer avec des entretiens individuels pour les sujets sensibles.</span></li><li><div class="rdot"></div><span>L'analyse thematique : immersion → codage ouvert → categorisation → interpretation → triangulation → rapport.</span></li><li><div class="rdot"></div><span>SNCF : le bruit, invisible en quanti, revele par le quali — seul un entretien approfondi pouvait faire remonter cet irritant majeur.</span></li></ul>
+</section>
+</div>
+<script>
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('pg').style.width=(window.scrollY/(h||1)*100)+'%';
+  var secs=document.querySelectorAll('section[id]'),links=document.querySelectorAll('#nl a'),cur='';
+  secs.forEach(function(s){if(window.scrollY>=s.offsetTop-80)cur=s.id});
+  links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+});
+function toggleStep(el){var w=el.classList.contains('open');document.querySelectorAll('.step').forEach(function(s){s.classList.remove('open')});if(!w)el.classList.add('open');}
+</script>
+</body></html>

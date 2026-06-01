@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Séance 1 — Étude de marché · Fondamentaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D1B2A;
+  --teal: #1B7F79;
+  --tealLt: #2AA89F;
+  --tealPale: #D6EFED;
+  --sand: #F5F0E8;
+  --sandDk: #E8E0CF;
+  --amber: #C9783A;
+  --amberLt: #F2DBC7;
+  --text: #1A2535;
+  --muted: #8A9AA8;
+  --white: #FFFFFF;
+  --offW: #F7F4EE;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--offW);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* ── NAV ─────────────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  padding: 0 2rem;
+  display: flex; align-items: center; gap: 0; height: 52px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+}
+nav .logo { font-family: 'Playfair Display', serif; color: var(--tealLt); font-size: 1rem; font-weight: 600; margin-right: 2rem; white-space: nowrap; }
+nav .nav-links { display: flex; gap: 0; flex: 1; overflow-x: auto; }
+nav .nav-links a {
+  color: var(--muted); text-decoration: none; font-size: 0.78rem; font-weight: 500;
+  padding: 0 1rem; height: 52px; display: flex; align-items: center;
+  border-bottom: 2px solid transparent; white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+nav .nav-links a:hover, nav .nav-links a.active { color: var(--white); border-bottom-color: var(--teal); }
+nav .progress-bar { position: absolute; bottom: 0; left: 0; height: 2px; background: var(--teal); transition: width 0.3s; width: 0%; }
+
+/* ── HERO ────────────────────────────────────────── */
+.hero {
+  background: var(--navy);
+  color: var(--white);
+  padding: 5rem 2rem 4rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; right: -60px; top: -60px;
+  width: 420px; height: 420px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(27,127,121,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero .badge {
+  display: inline-block; background: var(--teal); color: var(--white);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.3rem 0.9rem; border-radius: 2px; margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.15;
+  margin-bottom: 1rem; max-width: 700px;
+}
+.hero h1 em { color: var(--tealLt); font-style: italic; }
+.hero .subtitle { font-size: 1.1rem; color: rgba(255,255,255,0.65); max-width: 580px; font-weight: 300; margin-bottom: 2.5rem; }
+.meta-pills { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.pill {
+  display: flex; align-items: center; gap: 0.4rem;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px; padding: 0.35rem 0.9rem; font-size: 0.8rem; color: rgba(255,255,255,0.7);
+}
+.pill span { color: var(--tealLt); font-weight: 600; }
+
+/* ── LAYOUT ──────────────────────────────────────── */
+.container { max-width: 880px; margin: 0 auto; padding: 0 1.5rem; }
+section { padding: 4rem 0 2rem; }
+section:last-of-type { padding-bottom: 6rem; }
+
+/* ── SECTION HEADER ──────────────────────────────── */
+.section-header { display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 2.5rem; }
+.section-num {
+  flex-shrink: 0; width: 44px; height: 44px;
+  background: var(--teal); color: var(--white);
+  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 4px;
+}
+.section-num.amber { background: var(--amber); }
+.section-title h2 { font-family: 'Playfair Display', serif; font-size: 1.65rem; color: var(--navy); line-height: 1.2; }
+.section-title p { font-size: 0.88rem; color: var(--muted); margin-top: 0.2rem; }
+
+/* ── CARDS GRID ──────────────────────────────────── */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; margin: 2rem 0; }
+.card {
+  background: var(--white); border-radius: 10px;
+  border: 1px solid var(--sandDk); padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+.card .card-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+.card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 0.5rem; }
+.card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+.card .accent-bar { width: 32px; height: 3px; border-radius: 2px; background: var(--teal); margin-bottom: 1rem; }
+.card.amber-accent .accent-bar { background: var(--amber); }
+
+/* ── DEFINITION BOX ──────────────────────────────── */
+.def-box {
+  background: var(--navy); color: var(--white);
+  border-radius: 10px; padding: 2rem; margin: 2rem 0;
+  border-left: 4px solid var(--teal);
+}
+.def-box .def-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; color: var(--tealLt); text-transform: uppercase; margin-bottom: 0.8rem; }
+.def-box p { font-size: 1rem; line-height: 1.8; }
+.def-box strong { color: var(--tealLt); }
+
+/* ── TIP BOX ──────────────────────────────────────── */
+.tip {
+  border-radius: 8px; padding: 1.2rem 1.5rem; margin: 1.5rem 0;
+  border-left: 4px solid var(--teal); background: var(--tealPale);
+}
+.tip.amber { border-left-color: var(--amber); background: var(--amberLt); }
+.tip .tip-label { font-size: 0.78rem; font-weight: 600; color: var(--teal); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.tip.amber .tip-label { color: var(--amber); }
+.tip p { font-size: 0.9rem; color: var(--text); }
+
+/* ── STEPS ────────────────────────────────────────── */
+.steps { display: flex; flex-direction: column; gap: 0; margin: 2rem 0; }
+.step {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1.5rem; background: var(--white);
+  border: 1px solid var(--sandDk); border-radius: 0;
+  cursor: pointer; transition: background 0.15s;
+}
+.step:first-child { border-radius: 10px 10px 0 0; }
+.step:last-child { border-radius: 0 0 10px 10px; border-bottom: 1px solid var(--sandDk); }
+.step + .step { border-top: none; }
+.step:hover { background: var(--tealPale); }
+.step.open { background: var(--tealPale); }
+.step-num {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 6px;
+  background: var(--teal); color: var(--white);
+  font-family: 'Playfair Display', serif; font-weight: 800; font-size: 0.95rem;
+  display: flex; align-items: center; justify-content: center; margin-top: 2px;
+}
+.step:last-child .step-num { background: var(--amber); }
+.step-content { flex: 1; }
+.step-content h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 0.2rem; }
+.step-content .step-summary { font-size: 0.85rem; color: var(--muted); }
+.step-detail {
+  display: none; margin-top: 1rem; padding-top: 1rem;
+  border-top: 1px solid var(--sandDk);
+}
+.step.open .step-detail { display: block; }
+.step-detail p { font-size: 0.9rem; color: var(--text); margin-bottom: 0.6rem; }
+.step-detail ul { padding-left: 1.2rem; }
+.step-detail ul li { font-size: 0.88rem; color: var(--text); margin-bottom: 0.35rem; }
+.step-toggle { color: var(--teal); font-size: 1.2rem; transition: transform 0.2s; line-height: 1; }
+.step.open .step-toggle { transform: rotate(45deg); }
+
+/* ── TOOLS GRID ───────────────────────────────────── */
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.tool-card {
+  background: var(--navy); border-radius: 8px; padding: 1.2rem;
+  border: 1px solid rgba(255,255,255,0.05); transition: border-color 0.2s;
+}
+.tool-card:hover { border-color: var(--teal); }
+.tool-card .tool-cat { font-size: 0.68rem; font-weight: 600; color: var(--tealLt); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+.tool-card h4 { color: var(--white); font-size: 0.92rem; font-weight: 600; margin-bottom: 0.4rem; }
+.tool-card p { font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+.tool-warning {
+  background: rgba(201,120,58,0.1); border: 1px solid rgba(201,120,58,0.3);
+  border-radius: 8px; padding: 1rem 1.2rem; margin-top: 1.5rem;
+  font-size: 0.88rem; color: var(--amberLt);
+}
+.tool-warning strong { color: var(--amber); }
+
+/* ── CASE STUDY ───────────────────────────────────── */
+.case-study {
+  background: var(--white); border-radius: 12px;
+  border: 1px solid var(--sandDk); overflow: hidden; margin: 2rem 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+}
+.case-header {
+  background: #003C5A; padding: 1.5rem 2rem;
+  display: flex; align-items: center; gap: 1.2rem;
+}
+.case-header .case-label { font-size: 0.72rem; font-weight: 600; color: var(--tealLt); text-transform: uppercase; letter-spacing: 0.1em; }
+.case-header h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); }
+.case-body { padding: 2rem; }
+.timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+.timeline::before { content: ''; position: absolute; left: 18px; top: 8px; bottom: 8px; width: 2px; background: var(--tealPale); }
+.tl-item { display: flex; gap: 1.5rem; align-items: flex-start; padding: 0.8rem 0; }
+.tl-dot {
+  flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--teal); color: var(--white);
+  font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 1;
+}
+.tl-content h4 { font-weight: 600; color: var(--navy); font-size: 0.95rem; }
+.tl-content p { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.5; }
+.case-result {
+  margin: 1.5rem 0 0; background: var(--tealPale); border-radius: 8px;
+  padding: 1rem 1.5rem; font-size: 0.9rem; color: var(--teal); font-weight: 500;
+}
+
+/* ── COMPARISON TABLE ─────────────────────────────── */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 1.5rem 0; }
+.compare-col { border-radius: 10px; overflow: hidden; }
+.compare-col .col-head { padding: 0.9rem 1.2rem; font-weight: 700; font-size: 0.95rem; }
+.compare-col.teal .col-head { background: var(--teal); color: var(--white); }
+.compare-col.amber .col-head { background: var(--amber); color: var(--white); }
+.compare-col ul { background: var(--white); border: 1px solid var(--sandDk); border-top: none; padding: 1rem 1.2rem 1rem 2rem; }
+.compare-col ul li { font-size: 0.88rem; color: var(--text); margin-bottom: 0.5rem; }
+
+/* ── ATELIER ─────────────────────────────────────── */
+.atelier {
+  background: var(--navy); border-radius: 12px; padding: 2.5rem;
+  margin: 2rem 0; position: relative; overflow: hidden;
+}
+.atelier::before {
+  content: ''; position: absolute; right: -30px; bottom: -30px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,120,58,0.15) 0%, transparent 70%);
+}
+.atelier .atelier-badge {
+  display: inline-block; background: var(--amber); color: var(--navy);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.3rem 0.9rem; border-radius: 2px; margin-bottom: 1rem;
+}
+.atelier h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); margin-bottom: 0.5rem; }
+.atelier > p { font-size: 0.92rem; color: rgba(255,255,255,0.6); margin-bottom: 2rem; }
+.questions { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.q-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px; padding: 1.2rem; border-left: 3px solid var(--amber);
+}
+.q-card .q-num { font-size: 0.72rem; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+.q-card h4 { color: var(--white); font-size: 0.92rem; font-weight: 600; margin-bottom: 0.35rem; }
+.q-card p { font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+/* ── SIM VIZ ──────────────────────────────────────── */
+.sim-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0; }
+.sim-card {
+  background: var(--white); border-radius: 10px; border: 1px solid var(--sandDk);
+  padding: 1.4rem 1rem; text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.sim-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+.sim-card .sim-icon { font-size: 2rem; margin-bottom: 0.7rem; }
+.sim-card h4 { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--navy); margin-bottom: 0.5rem; }
+.sim-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+.sim-arrow {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--tealPale); border: 1px solid var(--teal); border-radius: 8px;
+  padding: 0.8rem; font-size: 0.85rem; color: var(--teal); font-weight: 600;
+  margin: 0.5rem 0 1rem; text-align: center; grid-column: 1 / -1;
+}
+
+/* ── KEY QUOTE ─────────────────────────────────────── */
+.quote {
+  border-left: 4px solid var(--teal); padding: 1.2rem 1.5rem; margin: 2rem 0;
+  background: var(--white); border-radius: 0 8px 8px 0;
+}
+.quote blockquote { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; color: var(--navy); line-height: 1.6; }
+.quote cite { display: block; margin-top: 0.6rem; font-size: 0.8rem; color: var(--muted); font-style: normal; }
+
+/* ── RECAP ─────────────────────────────────────────── */
+.recap-list { list-style: none; padding: 0; }
+.recap-list li {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 1rem; border-bottom: 1px solid var(--sandDk); font-size: 0.92rem;
+}
+.recap-list li:last-child { border-bottom: none; }
+.recap-list .rec-dot { flex-shrink: 0; width: 8px; height: 8px; background: var(--teal); border-radius: 50%; margin-top: 7px; }
+
+/* ── RESPONSIVE ────────────────────────────────────── */
+@media (max-width: 640px) {
+  .sim-grid { grid-template-columns: repeat(2, 1fr); }
+  .compare { grid-template-columns: 1fr; }
+  nav .nav-links a { padding: 0 0.7rem; font-size: 0.72rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Étude de marché</div>
+  <div class="nav-links">
+    <a href="#intro">Intro</a>
+    <a href="#definition">Définition</a>
+    <a href="#sim">SIM</a>
+    <a href="#demarche">Démarche</a>
+    <a href="#digital">Digital & IA</a>
+    <a href="#cas">Cas BlaBlaCar</a>
+    <a href="#atelier">Atelier</a>
+    <a href="#recap">Récap</a>
+  </div>
+  <div class="progress-bar" id="progressBar"></div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="badge">Séance 1 · Master · 3h30</div>
+    <h1>Fondamentaux &<br><em>cadrage de la démarche</em></h1>
+    <p class="subtitle">De la question métier à la connaissance marché — les bases indispensables avant toute étude.</p>
+    <div class="meta-pills">
+      <div class="pill">⏱ <span>3h30</span> — dont 45 min atelier</div>
+      <div class="pill">🎯 <span>6</span> objectifs pédagogiques</div>
+      <div class="pill">📊 Mix méthodes</div>
+      <div class="pill">💼 Cas : BlaBlaCar</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1 : POURQUOI -->
+<section id="intro">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title">
+        <h2>Pourquoi étudier un marché ?</h2>
+        <p>Réduire l'incertitude · Orienter la stratégie · Légitimer les décisions</p>
+      </div>
+    </div>
+
+    <div class="quote">
+      <blockquote>« Le plus gros risque, c'est de ne pas prendre de risque. Mais le second plus gros risque, c'est de prendre des décisions sans données. »</blockquote>
+      <cite>— Mark Zuckerberg, Meta</cite>
+    </div>
+
+    <p style="margin-bottom: 1.5rem; color: var(--muted);">Selon Nielsen (2023), <strong style="color:var(--navy)">70 % des lancements produits échouent</strong> — souvent faute d'études suffisantes. L'étude de marché est l'outil qui transforme l'intuition en décision éclairée.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="accent-bar"></div>
+        <div class="card-icon">⚠️</div>
+        <h3>Réduire le risque</h3>
+        <p>Chaque décision non informée est un pari. L'étude réduit l'espace d'incertitude — elle ne l'élimine pas, mais le rend gérable.</p>
+      </div>
+      <div class="card">
+        <div class="accent-bar"></div>
+        <div class="card-icon">🎯</div>
+        <h3>Identifier les opportunités</h3>
+        <p>Spots blancs, segments sous-servis, tendances émergentes : l'étude révèle ce que l'intuition seule ne voit pas.</p>
+      </div>
+      <div class="card amber-accent">
+        <div class="accent-bar" style="background:var(--amber)"></div>
+        <div class="card-icon">📊</div>
+        <h3>Piloter la stratégie</h3>
+        <p>Du positionnement au pricing, chaque décision du mix marketing doit s'appuyer sur une connaissance rigoureuse du marché.</p>
+      </div>
+    </div>
+
+    <div class="tip amber">
+      <div class="tip-label">💡 Exemple terrain — Innocent Drinks (1999)</div>
+      <p>Les fondateurs ont vendu des smoothies lors d'un festival et disposé deux poubelles : « OUI, je devrais quitter mon emploi pour ça » et « NON ». La poubelle OUI était pleine. Méthode exploratoire, résultat concret, coût quasi nul. <strong>C'était une étude de marché.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2 : DÉFINITION -->
+<section id="definition" style="background:var(--sand)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">
+        <h2>Définition & périmètre</h2>
+        <p>Ce que c'est, ce que ce n'est pas, comment la distinguer de l'étude marketing</p>
+      </div>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">📖 Définition de travail</div>
+      <p>Une étude de marché est un <strong>processus organisé de collecte, traitement et interprétation d'informations</strong> relatives à un marché — demande, offre, environnement, concurrence — visant à <strong>réduire l'incertitude décisionnelle</strong> et à orienter la stratégie marketing.<br><span style="font-size:0.82rem; color:rgba(255,255,255,0.4)">Adaptation Kotler & Keller, Marketing Management, 16e éd.</span></p>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif; margin: 2rem 0 1rem; font-size:1.2rem;">Étude de marché ≠ Étude marketing</h3>
+    <p style="color:var(--muted); margin-bottom: 1.2rem; font-size:0.9rem;">Confusion fréquente, distinction fondamentale. Les deux sont liées : la première alimente la seconde.</p>
+
+    <div class="compare">
+      <div class="compare-col teal">
+        <div class="col-head">Étude de MARCHÉ</div>
+        <ul>
+          <li>Qui sont mes clients (actuels et potentiels) ?</li>
+          <li>Quelle est la taille réelle du marché ?</li>
+          <li>Qui sont mes concurrents et comment se positionnent-ils ?</li>
+          <li>Quelles tendances structurent ce secteur ?</li>
+          <li>Quel est le potentiel à 3–5 ans ?</li>
+        </ul>
+      </div>
+      <div class="compare-col amber">
+        <div class="col-head">Étude MARKETING</div>
+        <ul>
+          <li>À quel prix fixer mon produit ?</li>
+          <li>Quelle campagne résonnera auprès de ma cible ?</li>
+          <li>Quel canal de distribution privilégier ?</li>
+          <li>Comment améliorer l'expérience client ?</li>
+          <li>Quel message différenciant adopter ?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="tip-label">🔗 Le lien entre les deux</div>
+      <p>L'étude de marché fournit les inputs (connaissance du marché, des clients, de la concurrence) qui permettent de construire un mix marketing cohérent. L'une sans l'autre produit soit des décisions mal informées, soit des actions sans ancrage réel.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3 : SIM -->
+<section id="sim">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title">
+        <h2>Le Système d'Information Marketing</h2>
+        <p>L'infrastructure permanente de connaissance marché</p>
+      </div>
+    </div>
+
+    <p style="color:var(--muted); margin-bottom:1.5rem;">Le SIM est ce qui transforme des données éparses en <strong style="color:var(--navy)">intelligence décisionnelle continue</strong>. Il ne se confond pas avec une étude ponctuelle : c'est un dispositif permanent.</p>
+
+    <div class="sim-grid">
+      <div class="sim-card">
+        <div class="sim-icon">🏢</div>
+        <h4>Données internes</h4>
+        <p>CRM, historique des ventes, réclamations, tickets SAV, indicateurs RH</p>
+      </div>
+      <div class="sim-card">
+        <div class="sim-icon">📡</div>
+        <h4>Veille marketing</h4>
+        <p>Presse spécialisée, salons, réseaux sociaux, publications concurrents</p>
+      </div>
+      <div class="sim-card">
+        <div class="sim-icon">🔬</div>
+        <h4>Études formelles</h4>
+        <p>Études ad hoc, panels GfK/Nielsen, études syndiquées, baromètres</p>
+      </div>
+      <div class="sim-card">
+        <div class="sim-icon">📈</div>
+        <h4>Analyses & modèles</h4>
+        <p>BI, tableaux de bord, modèles prévisionnels, scoring, A/B tests</p>
+      </div>
+      <div class="sim-arrow">
+        ↓ &nbsp; Décisions marketing éclairées &nbsp;→&nbsp; Plans d'action &nbsp;→&nbsp; Mesure des résultats &nbsp;→&nbsp; Boucle continue &nbsp; ↓
+      </div>
+    </div>
+
+    <div class="tip amber">
+      <div class="tip-label">💡 Question de réflexion</div>
+      <p>Dans votre entreprise d'alternance, le SIM est-il formalisé ? Qui collecte l'information ? Qui l'analyse ? Comment circule-t-elle jusqu'aux décideurs ?</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4 : DÉMARCHE -->
+<section id="demarche" style="background:var(--sand)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title">
+        <h2>La démarche en 6 étapes</h2>
+        <p>Du brief initial à la recommandation stratégique — cliquer sur chaque étape pour le détail</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Objectif d'étude</h3>
+          <div class="step-summary">Que veut-on savoir et pourquoi ?</div>
+          <div class="step-detail">
+            <p><strong>C'est l'étape la plus critique</strong> — un brief mal rédigé produit une étude inutile, peu importe la qualité du terrain.</p>
+            <ul>
+              <li>Définir le problème décisionnel (quelle décision sera prise grâce à cette étude ?)</li>
+              <li>Formuler la question de recherche centrale (une seule, précise)</li>
+              <li>Identifier les questions secondaires</li>
+              <li>Cadrer les contraintes : budget, délai, ressources disponibles</li>
+              <li>Livrable : le brief d'étude ou cahier des charges</li>
+            </ul>
+            <div class="tip" style="margin-top:0.8rem;">
+              <div class="tip-label">⚠️ Erreur fréquente</div>
+              <p>Formuler une question trop large (« étudier le marché de la cosmétique ») au lieu d'une question actionnable (« quels sont les freins à l'achat de cosmétiques naturels chez les 25-40 ans en France ? »).</p>
+            </div>
+          </div>
+        </div>
+        <div class="step-toggle">+</div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Méthode d'étude</h3>
+          <div class="step-summary">Quali, quanti ou mix méthodes ?</div>
+          <div class="step-detail">
+            <p>Le choix méthodologique découle de la question de recherche — jamais l'inverse.</p>
+            <ul>
+              <li><strong>Qualitatif</strong> : explorer, comprendre, générer des hypothèses — entretiens, focus groups, observation</li>
+              <li><strong>Quantitatif</strong> : mesurer, valider, généraliser — sondages, panels, données secondaires</li>
+              <li><strong>Mix méthodes</strong> : quali d'abord pour structurer le quanti, ou quanti pour cibler le quali</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-toggle">+</div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Planification</h3>
+          <div class="step-summary">Qui, quand, combien ? Organiser le terrain</div>
+          <div class="step-detail">
+            <p>Étape souvent bâclée, source de dérapages budget et délai.</p>
+            <ul>
+              <li>Calendrier détaillé des phases (terrain, traitement, analyse, livraison)</li>
+              <li>Définition de l'échantillon : taille, critères de sélection, méthode de recrutement</li>
+              <li>Choix et préparation des outils (guide, questionnaire, grille d'observation)</li>
+              <li>Budget réaliste : recrutement, terrain, transcription, outils</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-toggle">+</div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Collecte des données</h3>
+          <div class="step-summary">Sources primaires + secondaires, terrain digital</div>
+          <div class="step-detail">
+            <p>Deux grandes familles à combiner :</p>
+            <ul>
+              <li><strong>Sources primaires</strong> : données produites pour cette étude (entretiens, sondages, observations)</li>
+              <li><strong>Sources secondaires</strong> : données existantes (rapports, études, bases de données, médias sociaux)</li>
+              <li>Règle : commencer toujours par les sources secondaires — elles sont moins coûteuses et permettent de mieux cadrer le terrain primaire</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-toggle">+</div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Analyse</h3>
+          <div class="step-summary">Interpréter, croiser, triangulariser</div>
+          <div class="step-detail">
+            <p>L'analyse transforme des données brutes en connaissance actionnnable.</p>
+            <ul>
+              <li>Statistiques descriptives et inférentielles (quanti)</li>
+              <li>Codage thématique et analyse de contenu (quali)</li>
+              <li>Triangulation : confronter plusieurs sources pour renforcer la robustesse</li>
+              <li>Aller au-delà de la description : chercher les causes, les patterns, les paradoxes</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-toggle">+</div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <h3>Rapport & recommandations</h3>
+          <div class="step-summary">Synthèse et recommandations actionnables pour les décideurs</div>
+          <div class="step-detail">
+            <p>Le rapport est un outil de décision, pas un inventaire de données.</p>
+            <ul>
+              <li><strong>Structure</strong> : intro & objectifs → résultats clés → conclusions → recommandations hiérarchisées</li>
+              <li>Chaque recommandation doit être liée à un résultat spécifique</li>
+              <li>Format décideur : executive summary en 1 page, visualisations claires</li>
+              <li>Anticiper les questions : « et alors ? » / « qu'est-ce qu'on fait ? »</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-toggle">+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5 : DIGITAL & IA -->
+<section id="digital" style="background:var(--navy)">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:2rem">
+      <div class="section-num">05</div>
+      <div class="section-title">
+        <h2 style="color:var(--white)">Digital & IA dans la démarche</h2>
+        <p style="color:var(--muted)">Nouveaux outils, mêmes étapes — une mise à jour, pas une révolution</p>
+      </div>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-cat">Données consommateurs</div>
+        <h4>GWI</h4>
+        <p>Profils consommateurs détaillés, attitudes et comportements par segment</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-cat">Données consommateurs</div>
+        <h4>Statista / Euromonitor</h4>
+        <p>Données marché sectorielles, tendances, chiffres clés</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-cat">Écoute sociale</div>
+        <h4>Brandwatch</h4>
+        <p>Analyse en temps réel des conversations autour d'une marque ou d'un sujet</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-cat">Écoute sociale</div>
+        <h4>Google Trends</h4>
+        <p>Évolution des requêtes dans le temps — révélateur d'intérêt et de tendances</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-cat">IA générative</div>
+        <h4>ChatGPT / Perplexity</h4>
+        <p>Synthèse exploratoire, aide à la rédaction des guides d'entretien</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-cat">IA générative</div>
+        <h4>NotebookLM</h4>
+        <p>Analyse de corpus qualitatif, identification de thèmes dans des verbatims</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-cat">Collecte terrain</div>
+        <h4>Qualtrics / Typeform</h4>
+        <p>Sondages avancés, logique conditionnelle, export automatisé</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-cat">Collecte terrain</div>
+        <h4>Prolific / UserTesting</h4>
+        <p>Recrutement de panels qualifiés, tests utilisateurs vidéo</p>
+      </div>
+    </div>
+
+    <div class="tool-warning">
+      <strong>⚠️ Point de vigilance IA :</strong> Les outils d'IA générative accélèrent la collecte et la synthèse mais ne remplacent pas le jugement interprétatif du chercheur. Hallucinations, données non sourcées, biais de confirmation — à croiser systématiquement avec des sources primaires et secondaires vérifiables.
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6 : CAS BLABLACAR -->
+<section id="cas">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-title">
+        <h2>Cas fil rouge — BlaBlaCar</h2>
+        <p>Comment une démarche d'étude rigoureuse a précédé la création d'un leader mondial</p>
+      </div>
+    </div>
+
+    <div class="case-study">
+      <div class="case-header">
+        <div>
+          <div class="case-label">Étude de cas · Mix méthodes</div>
+          <h2>BlaBlaCar : valider un marché avant de lever des fonds</h2>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">2004</div>
+            <div class="tl-content">
+              <h4>Idée initiale & observation</h4>
+              <p>Frédéric Mazzella constate empiriquement les sièges vides sur les autoroutes de France. Premier signal informel : observation directe = ébauche d'étude terrain.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">2006</div>
+            <div class="tl-content">
+              <h4>Formulation des hypothèses</h4>
+              <p>5 questions clés : existe-t-il une demande ? Les gens accepteraient-ils de voyager avec des inconnus ? Quel prix seraient-ils prêts à payer ? Quelle fréquence ? Quel profil utilisateur ?</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">2007</div>
+            <div class="tl-content">
+              <h4>Phase qualitative</h4>
+              <p>50+ entretiens semi-directifs auprès d'automobilistes et de voyageurs réguliers. Découverte inattendue : le principal frein n'est pas le prix — c'est la <strong>confiance</strong> entre inconnus.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">2008</div>
+            <div class="tl-content">
+              <h4>Test MVP & mesure quantitative</h4>
+              <p>Lancement d'une version bêta avec mesure du taux de complétion des trajets et NPS brut. Validation par les données : le marché existe, le besoin est réel.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--amber)">2010</div>
+            <div class="tl-content">
+              <h4>Pivot stratégique data-driven</h4>
+              <p>Les données confirment que l'actif central est la confiance. Décision : investir massivement dans le système de notation, vérification d'identité et profils détaillés. Ce pivot vient des données, pas de l'intuition.</p>
+            </div>
+          </div>
+        </div>
+        <div class="case-result">
+          📊 Résultat : 100M+ membres dans 22 pays · Valorisation 1,6 Md€ · IPO 2024 · Preuve que la rigueur d'étude précède la création de valeur
+        </div>
+      </div>
+    </div>
+
+    <div class="cards" style="margin-top:1.5rem;">
+      <div class="card">
+        <div class="accent-bar"></div>
+        <h3>L'ordre quali → quanti</h3>
+        <p>BlaBlaCar a d'abord exploré (entretiens) avant de mesurer (sondage, métriques MVP). On ne peut pas mesurer ce qu'on ne comprend pas encore.</p>
+      </div>
+      <div class="card">
+        <div class="accent-bar"></div>
+        <h3>Le pivot data-driven</h3>
+        <p>C'est la donnée — pas l'intuition fondateur — qui a transformé le produit. La confiance n'était pas dans le plan initial.</p>
+      </div>
+      <div class="card amber-accent">
+        <div class="accent-bar" style="background:var(--amber)"></div>
+        <h3>Le mix méthodes</h3>
+        <p>Observation + entretiens + mesure quantitative = triangulation solide. Chaque méthode a répondu à des questions différentes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7 : ATELIER -->
+<section id="atelier" style="background:var(--sand)">
+  <div class="container">
+    <div class="atelier">
+      <div class="atelier-badge">Atelier — 45 min</div>
+      <h2>Rédiger un brief d'étude de marché</h2>
+      <p>En binôme, choisissez un secteur et répondez aux 6 questions ci-dessous. Format : 1 page max. Restitution orale de 3 min par binôme.</p>
+
+      <div class="questions">
+        <div class="q-card">
+          <div class="q-num">Question 1</div>
+          <h4>Contexte</h4>
+          <p>Quel est le secteur ? L'entreprise (réelle ou fictive) ? Son stade de développement ?</p>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 2</div>
+          <h4>Problème décisionnel</h4>
+          <p>Quelle décision doit être prise ? (lancement, expansion, repositionnement…)</p>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 3</div>
+          <h4>Question de recherche</h4>
+          <p>Quelle est LA question centrale à laquelle l'étude doit répondre ?</p>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 4</div>
+          <h4>Informations nécessaires</h4>
+          <p>Quelles données devrez-vous collecter ? (comportements, attitudes, données marché…)</p>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 5</div>
+          <h4>Méthode pressentie</h4>
+          <p>Quali, quanti ou mix ? Pourquoi ce choix par rapport à votre question ?</p>
+        </div>
+        <div class="q-card">
+          <div class="q-num">Question 6</div>
+          <h4>Budget & délai</h4>
+          <p>Hypothèses réalistes : combien de temps ? Quelles ressources disponibles ?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8 : RÉCAP -->
+<section id="recap">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num" style="background:var(--navy)">✓</div>
+      <div class="section-title">
+        <h2>Ce qu'on retient</h2>
+        <p>Les 6 points essentiels de la séance</p>
+      </div>
+    </div>
+
+    <ul class="recap-list" style="background:var(--white); border-radius:10px; border:1px solid var(--sandDk); overflow:hidden;">
+      <li><div class="rec-dot"></div><span>L'étude de marché est un <strong>processus structuré</strong>, pas une compilation de données — sans objectif clair, on produit du bruit.</span></li>
+      <li><div class="rec-dot"></div><span>Elle sert à <strong>réduire l'incertitude</strong> avant toute décision stratégique — pas à l'éliminer totalement.</span></li>
+      <li><div class="rec-dot"></div><span>Le <strong>SIM</strong> est l'infrastructure permanente qui nourrit la connaissance marché en continu.</span></li>
+      <li><div class="rec-dot"></div><span>La <strong>démarche en 6 étapes</strong> est un cadre à adapter — l'étape 1 (objectif) conditionne tout le reste.</span></li>
+      <li><div class="rec-dot"></div><span>Les <strong>outils digitaux & IA</strong> sont des accélérateurs — ils ne substituent pas au jugement interprétatif du chercheur.</span></li>
+      <li><div class="rec-dot"></div><span><strong>BlaBlaCar</strong> : la donnée a provoqué le pivot (confiance), pas l'intuition — preuve que la rigueur d'étude précède la création de valeur.</span></li>
+    </ul>
+
+    <div style="margin-top:2.5rem; padding:2rem; background:var(--navy); border-radius:10px; color:var(--white);">
+      <div style="font-size:0.75rem; font-weight:600; color:var(--tealLt); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.6rem;">Séance 2 →</div>
+      <div style="font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:0.5rem;">Sources secondaires & veille stratégique</div>
+      <div style="font-size:0.85rem; color:rgba(255,255,255,0.5);">GWI, Statista, Google Trends, Semrush — atelier cartographie de sources sur votre secteur d'atelier.</div>
+      <div style="margin-top:1.2rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.1); font-size:0.82rem; color:var(--amber);">
+        📌 À déposer avant la séance 2 : votre brief d'étude rédigé en atelier aujourd'hui.
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('progressBar').style.width = (window.scrollY / h * 100) + '%';
+});
+
+// Active nav
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav .nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+});
+
+// Step toggle
+function toggleStep(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+</script>
+</body>
+</html>
